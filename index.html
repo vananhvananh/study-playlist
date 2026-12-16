@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDY PLAYLIST — Trợ Giảng Học Tập & Ôn Luyện Tương Tác</title>
+  
+  <!-- Google Fonts: Lexend -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lexend', 'sans-serif'],
+          },
+          colors: {
+            wine: {
+              DEFAULT: '#7E191B',
+              dark: '#631214',
+              deep: '#8B1E24',
+              soft: '#F5E8E7',
+              muted: '#9E6B68',
+            },
+            cream: {
+              bg: '#FAF5F2',
+              card: '#FDF9F7',
+              hover: '#F7ECE8',
+            },
+            roseborder: {
+              DEFAULT: '#D8B4B0',
+              light: '#E8D0CD',
+            },
+            ink: {
+              DEFAULT: '#3A1D1E',
+              light: '#6D4C4D',
+            }
+          },
+          boxShadow: {
+            'editorial': '0 4px 20px -2px rgba(126, 25, 27, 0.05)',
+            'vinyl': '0 10px 30px -5px rgba(126, 25, 27, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      font-family: 'Lexend', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FAF5F2;
+      color: #3A1D1E;
+      overflow-x: hidden;
+    }
+
+    /* Thanh cuộn tinh tế tông đỏ rượu vang */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF5F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8B4B0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7E191B;
+    }
+
+    /* Hiệu ứng xoay đĩa nhạc */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-vinyl {
+      animation: spinSlow 18s linear infinite;
+    }
+    .spin-paused {
+      animation-play-state: paused;
+    }
+
+    /* Hiệu ứng sóng âm equalizer */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      transform-origin: center;
+      animation: wavePulse 1.1s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(6) { animation-delay: 0.35s; }
+    .wave-bar:nth-child(7) { animation-delay: 0.1s; }
+    .wave-paused .wave-bar {
+      animation-play-state: paused;
+    }
+
+    /* Khung thẻ đặc trưng phong cách Tích Xuân Dung */
+    .editorial-card {
+      background-color: #FDF9F7;
+      border: 1px solid #D8B4B0;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px -2px rgba(126, 25, 27, 0.04);
+      position: relative;
+    }
+
+    .editorial-subcard {
+      background-color: #FAF5F2;
+      border: 1px solid #E4C8C4;
+      border-radius: 14px;
+    }
+
+    .pill-badge {
+      border: 1px solid #D8B4B0;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9E6B68;
+      background-color: #FDF9F7;
+    }
+
+    .kicker-text {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9E6B68;
+      font-weight: 500;
+    }
+
+    .editorial-title {
+      color: #7E191B;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    /* Nút bấm kiểu viên thuốc & viền mảnh */
+    .btn-wine {
+      background-color: #7E191B;
+      color: #FDF9F7;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+    .btn-wine:hover {
+      background-color: #631214;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-wine {
+      background-color: #FDF9F7;
+      color: #7E191B;
+      border: 1px solid #D8B4B0;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline-wine:hover {
+      border-color: #7E191B;
+      background-color: #F5E8E7;
+    }
+
+    /* Tab gạch chân thanh mảnh */
+    .nav-tab {
+      position: relative;
+      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #9E6B68;
+      padding-bottom: 6px;
+      transition: color 0.2s ease;
+    }
+    .nav-tab:hover {
+      color: #7E191B;
+    }
+    .nav-tab.active {
+      color: #7E191B;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #7E191B;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-32 selection:bg-wine selection:text-white">
+
+  <!-- Toast Notification Container (Thay thế alert) -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Khung chứa chính -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- HEADER PHONG CÁCH ALBUM / PLAYLIST -->
+    <header class="editorial-card p-6 sm:p-8 mb-6 overflow-hidden">
+      <!-- Ngôi sao 4 cánh trang trí góc -->
+      <svg class="w-4 h-4 text-wine/40 absolute top-5 left-6" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+      </svg>
+      <svg class="w-3.5 h-3.5 text-wine/30 absolute bottom-5 right-6" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+      </svg>
+
+      <!-- Thanh điều hướng Top Tabs giống ảnh mẫu (STORY | PLAYLIST | CHAPTERS | NOTES) -->
+      <nav class="flex flex-wrap items-center justify-center gap-5 sm:gap-9 mb-6 border-b border-roseborder-light pb-4">
+        <button onclick="switchMode('library')" id="tab-library" class="nav-tab flex items-center gap-1.5">
+          <i data-lucide="folder-up" class="w-3.5 h-3.5"></i>
+          <span>TÀI LIỆU</span>
+        </button>
+        <button onclick="switchMode('review')" id="tab-review" class="nav-tab active flex items-center gap-1.5">
+          <i data-lucide="disc" class="w-3.5 h-3.5"></i>
+          <span>ÔN TẬP TỪNG BƯỚC</span>
+        </button>
+        <button onclick="switchMode('quiz')" id="tab-quiz" class="nav-tab flex items-center gap-1.5">
+          <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+          <span>TRẮC NGHIỆM</span>
+        </button>
+        <button onclick="switchMode('essay')" id="tab-essay" class="nav-tab flex items-center gap-1.5">
+          <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+          <span>TỰ LUẬN TỪ KHÓA</span>
+          <span id="essay-tab-badge" class="ml-1 px-1.5 py-0.2 text-[10px] rounded-full bg-wine text-white">BẬT</span>
+        </button>
+        <button onclick="toggleNotesDrawer()" class="nav-tab flex items-center gap-1.5">
+          <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+          <span>SỔ TAY</span>
+        </button>
+      </nav>
+
+      <!-- Tiêu đề chính & Đĩa Vinyl minh họa -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left flex-1">
+          <div class="inline-flex items-center gap-2 mb-2">
+            <span class="kicker-text">NOW STUDYING • ACADEMIC EDITION</span>
+            <svg class="w-3.5 h-3.5 text-wine" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+            </svg>
+          </div>
+          <h1 id="active-course-title" class="editorial-title text-2xl sm:text-3xl md:text-4xl uppercase leading-tight mb-2">
+            NGÔN NGỮ HỌC ỨNG DỤNG & TESOL
+          </h1>
+          <div class="w-12 h-0.5 bg-wine mx-auto md:mx-0 mb-3 rounded-full"></div>
+          <p id="active-course-subtitle" class="text-xs sm:text-sm text-ink-light max-w-xl leading-relaxed">
+            Học phần chuyên ngành Ngôn ngữ Anh — Ôn tập lý thuyết từng bước, kiểm tra nhanh tại chỗ, luyện tập 50 câu trắc nghiệm và đánh giá tự luận theo từ khóa học thuật.
+          </p>
+
+          <!-- Thanh chọn nhanh tài liệu & bật/tắt tự luận -->
+          <div class="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+            <div class="relative inline-flex items-center">
+              <select id="course-selector" onchange="selectCourse(this.value)" class="appearance-none bg-cream-bg border border-roseborder text-wine text-xs font-semibold rounded-full pl-4 pr-9 py-2 focus:outline-none focus:border-wine cursor-pointer">
+              </select>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-wine absolute right-3 pointer-events-none"></i>
+            </div>
+
+            <button onclick="switchMode('library')" class="btn-outline-wine px-3.5 py-2 text-xs font-medium inline-flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+              <span>Tải tài liệu mới</span>
+            </button>
+
+            <label class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-roseborder bg-cream-bg cursor-pointer select-none">
+              <input type="checkbox" id="toggle-essay-mode" onchange="toggleCourseEssaySetting(this.checked)" class="accent-[#7E191B] w-3.5 h-3.5 cursor-pointer" />
+              <span class="text-xs font-medium text-ink">Chế độ Tự luận</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Khối Bìa Album + Đĩa than Vinyl xoay giống ảnh mẫu 1 -->
+        <div class="relative flex items-center justify-center pr-8 sm:pr-12 shrink-0">
+          <!-- Thẻ bìa chính -->
+          <div class="w-36 sm:w-44 bg-cream-bg border border-roseborder rounded-xl p-2.5 shadow-editorial z-10 relative">
+            <div class="flex items-center justify-between text-[9px] tracking-widest text-wine-muted uppercase mb-1.5 px-1">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-wine inline-block"></span> SPECIAL</span>
+              <span>+</span>
+            </div>
+            <div class="h-32 sm:h-36 rounded-lg bg-gradient-to-br from-[#8B1E24] via-[#7E191B] to-[#4A0D0F] p-3 flex flex-col justify-between text-cream-card relative overflow-hidden">
+              <!-- Hoa văn trang trí -->
+              <div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full border border-white/15"></div>
+              <div class="absolute -right-1 -bottom-1 w-12 h-12 rounded-full border border-white/15"></div>
+              <span class="text-[9px] tracking-[0.2em] uppercase opacity-75">STUDY TRACK</span>
+              <div>
+                <p id="vinyl-cover-code" class="text-xs font-bold tracking-wider uppercase leading-snug">ENG-401</p>
+                <p class="text-[10px] opacity-80 italic mt-0.5">academic edition</p>
+              </div>
+            </div>
+            <div class="text-center mt-2">
+              <p class="text-[10px] font-bold text-wine tracking-wider uppercase truncate" id="vinyl-cover-short">TESOL & LINGUISTICS</p>
+              <p class="text-[9px] text-wine-muted italic">preserved knowledge</p>
+            </div>
+          </div>
+
+          <!-- Đĩa Vinyl ló ra bên phải -->
+          <div id="vinyl-disc" class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-[#681315] border-4 border-[#FDF9F7] shadow-vinyl absolute right-0 flex items-center justify-center spin-vinyl spin-paused">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-white/15 flex items-center justify-center">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/15 flex items-center justify-center">
+                <div class="w-8 h-8 rounded-full bg-cream-card border-2 border-roseborder flex items-center justify-center">
+                  <div class="w-2 h-2 rounded-full bg-wine"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ tổng thể kiểu Audio Progress Bar -->
+      <div class="mt-6 pt-4 border-t border-roseborder-light">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-wine" id="progress-label">TIẾN ĐỘ NẮM VỮNG: 0%</span>
+            <span class="text-wine-muted hidden sm:inline">•</span>
+            <span class="text-ink-light text-[11px]" id="progress-detail">0/0 chuyên đề nắm vững • 0/0 câu trắc nghiệm đúng</span>
+          </div>
+          <span class="pill-badge px-3 py-0.5" id="track-count-badge">00 TRACKS</span>
+        </div>
+        <div class="w-full h-2 bg-wine-soft rounded-full overflow-hidden border border-roseborder-light">
+          <div id="overall-progress-bar" class="h-full bg-wine transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 0: THƯ VIỆN & TẢI TÀI LIỆU HỌC TẬP (DOCUMENT UPLOADER)          -->
+    <!-- ===================================================================== -->
+    <section id="view-library" class="hidden space-y-6">
+      <div class="editorial-card p-6 sm:p-8">
+        <div class="flex items-center justify-between border-b border-roseborder-light pb-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-wine text-white flex items-center justify-center shrink-0">
+              <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="kicker-text">DOCUMENT STUDIO</p>
+              <h2 class="editorial-title text-lg sm:text-xl uppercase">TẢI LÊN & KHỞI TẠO TÀI LIỆU HỌC TẬP</h2>
+            </div>
+          </div>
+          <span class="pill-badge px-3 py-1">CHUYÊN NGÀNH & NGOẠI NGỮ</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Cột trái: Form tải file hoặc dán nội dung -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-wine uppercase tracking-wider mb-1.5">Tên học phần / Tài liệu *</label>
+              <input type="text" id="upload-title" placeholder="VD: Phương pháp nghiên cứu khoa học / English Phonetics..." class="w-full px-4 py-2.5 rounded-xl bg-cream-bg border border-roseborder text-sm focus:outline-none focus:border-wine" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-wine uppercase tracking-wider mb-1.5">Mã môn / Phân loại</label>
+                <input type="text" id="upload-code" placeholder="VD: ENG-302 / CHUYÊN NGÀNH" class="w-full px-4 py-2 rounded-xl bg-cream-bg border border-roseborder text-sm focus:outline-none focus:border-wine" />
+              </div>
+              <div class="flex flex-col justify-end">
+                <label class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-cream-bg border border-roseborder cursor-pointer">
+                  <input type="checkbox" id="upload-enable-essay" checked class="accent-[#7E191B] w-4 h-4" />
+                  <span class="text-xs font-semibold text-ink">Bật kiểm tra Tự luận</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Vùng kéo thả file -->
+            <div id="drop-zone" class="border-2 border-dashed border-roseborder rounded-2xl p-5 text-center bg-cream-bg hover:bg-cream-hover transition cursor-pointer" onclick="document.getElementById('file-input').click()">
+              <input type="file" id="file-input" accept=".txt,.md,.json,.csv" class="hidden" onchange="handleFileUpload(event)" />
+              <div class="w-10 h-10 rounded-full bg-wine-soft text-wine flex items-center justify-center mx-auto mb-2">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs font-semibold text-wine">Nhấn để chọn file hoặc kéo thả tài liệu vào đây</p>
+              <p class="text-[11px] text-wine-muted mt-1">Hỗ trợ định dạng .TXT, .MD, .JSON (Đề cương, slide bài giảng, từ vựng tiếng Anh)</p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-semibold text-wine uppercase tracking-wider">Hoặc dán nội dung bài giảng / đề cương *</label>
+                <button type="button" onclick="fillSampleUploadText()" class="text-[11px] text-wine underline hover:text-wine-dark">Chèn mẫu đề cương Tiếng Anh</button>
+              </div>
+              <textarea id="upload-content" rows="7" placeholder="Dán nội dung bài học, các mục I, II, III hoặc danh sách thuật ngữ, định nghĩa... Hệ thống sẽ tự động phân tách thành các chuyên đề ôn tập từng bước, câu hỏi trắc nghiệm và bộ từ khóa chấm điểm tự luận!" class="w-full p-3.5 rounded-xl bg-cream-bg border border-roseborder text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-wine"></textarea>
+            </div>
+
+            <button onclick="processUploadedDocument()" class="btn-wine w-full py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-editorial">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Tạo Bộ Học Liệu Tương Tác Ngay</span>
+            </button>
+          </div>
+
+          <!-- Cột phải: Danh sách tài liệu đã có trong hệ thống -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold text-wine uppercase tracking-wider">Thư viện tài liệu của bạn</h3>
+              <span class="text-[11px] text-wine-muted" id="library-count-text">2 học phần</span>
+            </div>
+            <div id="library-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
+              <!-- Render bằng JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: ÔN TẬP TỪNG BƯỚC + KIỂM TRA NHANH TẠI CHỖ (TRACKLIST REVIEW)   -->
+    <!-- ===================================================================== -->
+    <section id="view-review" class="space-y-6">
+      <!-- Thẻ Hướng dẫn & Bộ lọc mức độ hiểu (giống thẻ Notes & Warnings trong m3.png) -->
+      <div class="editorial-card p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-roseborder-light pb-4 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-wine text-white flex items-center justify-center font-bold text-sm shrink-0">!</div>
+            <div>
+              <p class="kicker-text">STEP-BY-STEP STUDY GUIDE</p>
+              <h2 class="editorial-title text-lg sm:text-xl uppercase">LỘ TRÌNH ÔN TẬP & KIỂM TRA TẠI CHỖ</h2>
+            </div>
+          </div>
+          <span class="pill-badge px-3.5 py-1" id="review-tracks-badge">06 TRACKS</span>
+        </div>
+
+        <!-- Bộ lọc trạng thái tự đánh giá -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <button onclick="setReviewFilter('all')" id="rev-filter-all" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-wine text-white transition">
+            Tất cả chuyên đề
+          </button>
+          <button onclick="setReviewFilter('unclear')" id="rev-filter-unclear" class="px-4 py-1.5 rounded-full text-xs font-medium border border-roseborder bg-cream-bg text-ink hover:border-wine transition">
+            ● Chưa rõ (<span id="count-unclear">0</span>)
+          </button>
+          <button onclick="setReviewFilter('partial')" id="rev-filter-partial" class="px-4 py-1.5 rounded-full text-xs font-medium border border-roseborder bg-cream-bg text-ink hover:border-wine transition">
+            ◐ Tạm hiểu (<span id="count-partial">0</span>)
+          </button>
+          <button onclick="setReviewFilter('mastered')" id="rev-filter-mastered" class="px-4 py-1.5 rounded-full text-xs font-medium border border-roseborder bg-cream-bg text-ink hover:border-wine transition">
+            ★ Đã nắm vững (<span id="count-mastered">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Danh sách các Track chuyên đề mở rộng được -->
+      <div id="review-tracklist" class="space-y-4">
+        <!-- Render động từng bước học -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: TRẮC NGHIỆM TƯƠNG TÁC & TRACK GRID (INTERACTIVE QUIZ)         -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="hidden space-y-6">
+      <!-- Thẻ Bảng điều khiển & Lưới Track Grid (giống m3.png) -->
+      <div class="editorial-card p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-roseborder-light pb-4 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-wine text-white flex items-center justify-center shrink-0">
+              <i data-lucide="disc-3" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="kicker-text">COMPLETE QUESTION TRACKLIST</p>
+              <h2 class="editorial-title text-lg sm:text-xl uppercase">MỤC LỤC CÂU HỎI TRẮC NGHIỆM</h2>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="pill-badge px-3.5 py-1" id="quiz-total-badge">50 TRACKS</span>
+            <button onclick="resetQuizProgress()" class="btn-outline-wine px-3 py-1 text-[11px] font-medium" title="Làm lại từ đầu">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc chuyên đề & trạng thái -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-wine whitespace-nowrap">Chuyên đề:</span>
+            <select id="quiz-topic-filter" onchange="applyQuizFilters()" class="w-full sm:w-auto bg-cream-bg border border-roseborder rounded-full px-3.5 py-1.5 text-xs text-ink focus:outline-none focus:border-wine">
+              <option value="all">Tất cả chuyên đề</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setQuizStatusFilter('all')" id="qfilter-all" class="px-3.5 py-1 rounded-full text-xs font-semibold bg-wine text-white">Tất cả</button>
+            <button onclick="setQuizStatusFilter('unanswered')" id="qfilter-unanswered" class="px-3.5 py-1 rounded-full text-xs font-medium border border-roseborder bg-cream-bg text-ink">Chưa làm</button>
+            <button onclick="setQuizStatusFilter('wrong')" id="qfilter-wrong" class="px-3.5 py-1 rounded-full text-xs font-medium border border-roseborder bg-cream-bg text-wine">
+              Ôn câu làm sai (<span id="wrong-count-badge">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung MAIN DISC chứa lưới các ô số 001 -> 050 giống hệt m3.png -->
+        <div class="rounded-2xl border border-roseborder overflow-hidden bg-cream-bg">
+          <div class="bg-wine text-cream-card px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px]">♪</span>
+              <div>
+                <p class="text-[9px] tracking-[0.2em] uppercase opacity-80">EXAMINATION BANK</p>
+                <p class="text-xs font-bold tracking-wider uppercase">MAIN DISC • NGÂN HÀNG CÂU HỎI</p>
+              </div>
+            </div>
+            <span id="quiz-score-summary" class="text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">
+              Đúng: 0 / 0
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5">
+            <div id="quiz-track-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+              <!-- Các ô số 001, 002... render bằng JS -->
+            </div>
+            <div class="mt-4 pt-3 border-t border-roseborder-light flex flex-wrap items-center justify-between gap-2 text-[11px] text-wine-muted">
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-roseborder bg-cream-card inline-block"></span> Chưa làm</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-700 inline-block"></span> Trả lời đúng</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-wine inline-block"></span> Làm sai</span>
+              </div>
+              <span>Chạm vào từng mã câu để chuyển nhanh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ Hiển thị Câu hỏi Trắc nghiệm hiện tại -->
+      <div id="quiz-active-card" class="editorial-card p-6 sm:p-8">
+        <!-- Render chi tiết câu hỏi đang chọn -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: CHẾ ĐỘ PHỤ - KIỂM TRA TỰ LUẬN THEO TỪ KHÓA & THUẬT NGỮ        -->
+    <!-- ===================================================================== -->
+    <section id="view-essay" class="hidden space-y-6">
+      <div id="essay-disabled-banner" class="hidden editorial-card p-8 text-center">
+        <div class="w-12 h-12 rounded-full bg-wine-soft text-wine flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="editorial-title text-lg uppercase mb-2">CHẾ ĐỘ TỰ LUẬN ĐANG TẮT CHO TÀI LIỆU NÀY</h3>
+        <p class="text-xs sm:text-sm text-ink-light max-w-md mx-auto mb-4">
+          Bạn đã tắt tùy chọn làm bài tự luận cho tài liệu hiện tại. Bạn có thể bật lại bất cứ lúc nào để luyện viết và chấm điểm theo thuật ngữ.
+        </p>
+        <button onclick="toggleCourseEssaySetting(true)" class="btn-wine px-5 py-2.5 text-xs font-semibold uppercase tracking-wider">
+          Bật chế độ Tự luận ngay
+        </button>
+      </div>
+
+      <div id="essay-main-container" class="space-y-6">
+        <div class="editorial-card p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-roseborder-light pb-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-wine text-white flex items-center justify-center shrink-0">
+                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="kicker-text">KEYWORD & CONCEPT EVALUATION</p>
+                <h2 class="editorial-title text-lg sm:text-xl uppercase">KIỂM TRA TỰ LUẬN & CHẤM ĐIỂM THUẬT NGỮ</h2>
+              </div>
+            </div>
+            <span class="pill-badge px-3.5 py-1" id="essay-count-badge">03 CÂU TỰ LUẬN</span>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-light leading-relaxed">
+            Hệ thống đánh giá câu trả lời dựa trên <strong>mức độ bao phủ từ khóa thuật ngữ cốt lõi (60%)</strong> và <strong>tỷ lệ diễn đạt lại đúng ý/khái niệm tương đương (40%)</strong>. Hãy viết câu trả lời đầy đủ, mạch lạc bằng tiếng Việt hoặc kèm thuật ngữ tiếng Anh chuyên ngành.
+          </p>
+        </div>
+
+        <div id="essay-questions-list" class="space-y-5">
+          <!-- Render danh sách câu tự luận -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SỔ TAY GHI CHÚ NHANH (SLIDE-OVER DRAWER)                              -->
+  <!-- ===================================================================== -->
+  <div id="notes-drawer-backdrop" onclick="toggleNotesDrawer()" class="fixed inset-0 bg-[#3A1D1E]/30 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
+  <aside id="notes-drawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-cream-card border-l border-roseborder shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-roseborder-light flex items-center justify-between bg-cream-bg">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-wine text-white flex items-center justify-center">
+          <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <p class="kicker-text text-[10px]">STUDY NOTEBOOK</p>
+          <h3 class="editorial-title text-sm uppercase">SỔ TAY GHI CHÚ NHANH</h3>
+        </div>
+      </div>
+      <button onclick="toggleNotesDrawer()" class="w-8 h-8 rounded-full border border-roseborder flex items-center justify-center text-wine hover:bg-wine hover:text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="p-5 flex-1 flex flex-col gap-4 overflow-y-auto">
+      <div>
+        <label class="block text-[11px] font-semibold text-wine uppercase tracking-wider mb-1">Chuyên đề đang ghi chú</label>
+        <select id="note-topic-selector" onchange="loadCurrentNote()" class="w-full px-3.5 py-2 rounded-xl bg-cream-bg border border-roseborder text-xs font-medium text-ink focus:outline-none focus:border-wine">
+        </select>
+      </div>
+
+      <div class="flex-1 flex flex-col">
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-[11px] font-semibold text-wine uppercase tracking-wider">Nội dung ghi chú (Tự động lưu)</label>
+          <span id="note-save-status" class="text-[10px] text-wine-muted italic">Đã đồng bộ</span>
+        </div>
+        <textarea id="note-textarea" oninput="autoSaveNote()" placeholder="Ghi lại công thức, từ vựng mới, ví dụ thầy cô nhấn mạnh hoặc điểm hay nhầm lẫn..." class="w-full flex-1 min-h-[240px] p-4 rounded-2xl bg-cream-bg border border-roseborder text-xs sm:text-sm leading-relaxed text-ink focus:outline-none focus:border-wine resize-none"></textarea>
+      </div>
+
+      <div class="editorial-subcard p-3.5 text-[11px] text-ink-light flex items-start gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+        <span>Mẹo: Ghi chú được lưu tự động vào trình duyệt theo từng học phần và từng chuyên đề riêng biệt.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- THANH ĐỒNG HỒ POMODORO PHONG CÁCH TRÌNH PHÁT NHẠC (FIXED BOTTOM BAR)  -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-0 left-0 right-0 z-30 px-3 pb-3 pt-1 pointer-events-none">
+    <div class="max-w-4xl mx-auto editorial-card px-4 sm:px-6 py-2.5 shadow-vinyl pointer-events-auto bg-cream-card/95 backdrop-blur-md">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Trái: Trạng thái & Sóng âm -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="pomo-wave" class="flex items-center gap-0.5 h-5 wave-paused shrink-0">
+            <span class="wave-bar w-0.5 h-3 bg-wine rounded-full"></span>
+            <span class="wave-bar w-0.5 h-5 bg-wine rounded-full"></span>
+            <span class="wave-bar w-0.5 h-2.5 bg-wine rounded-full"></span>
+            <span class="wave-bar w-0.5 h-4 bg-wine rounded-full"></span>
+            <span class="wave-bar w-0.5 h-5 bg-wine rounded-full"></span>
+            <span class="wave-bar w-0.5 h-3 bg-wine rounded-full"></span>
+            <span class="wave-bar w-0.5 h-2 bg-wine rounded-full"></span>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span id="pomo-mode-label" class="text-[10px] font-bold tracking-widest uppercase text-wine">FOCUS SESSION • 25:00</span>
+            </div>
+            <p id="pomo-subtext" class="text-[11px] text-wine-muted truncate">Sẵn sàng tập trung học bài</p>
+          </div>
+        </div>
+
+        <!-- Giữa: Nút điều khiển Play/Pause/Reset giống Music Player m1.png & m3.png -->
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          <button onclick="resetPomodoro()" class="text-wine-muted hover:text-wine transition p-1.5" title="Đặt lại đồng hồ">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+
+          <button onclick="togglePomodoroMode()" class="text-wine-muted hover:text-wine transition text-[11px] font-semibold px-2 py-1 rounded-full border border-roseborder-light hidden sm:inline-block" title="Chuyển 25p Học / 5p Nghỉ">
+            25p / 5p
+          </button>
+
+          <button onclick="togglePomodoro()" id="pomo-play-btn" class="w-10 h-10 rounded-full bg-[#E8C5C1] hover:bg-wine text-wine hover:text-white flex items-center justify-center transition shadow-sm" title="Bắt đầu / Tạm dừng">
+            <i id="pomo-play-icon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+          </button>
+
+          <span id="pomo-timer-display" class="font-bold text-base sm:text-lg text-wine tabular-nums tracking-wider min-w-[54px] text-center">
+            25:00
+          </span>
+        </div>
+
+        <!-- Phải: Nút mở nhanh Sổ tay -->
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <button onclick="toggleNotesDrawer()" class="btn-outline-wine px-3 py-1.5 text-[11px] font-semibold flex items-center gap-1.5">
+            <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+            <span>Ghi chú nhanh</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC & DATA                                               -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU HỌC PHẦN MẪU PHONG PHÚ (BAO GỒM ĐỦ 50 CÂU TRẮC NGHIỆM + TỰ LUẬN)
+    // =========================================================================
+    const DEFAULT_COURSES = [
+      {
+        id: 'course-tesol-01',
+        code: 'ENG-401',
+        shortTitle: 'TESOL & APPLIED LINGUISTICS',
+        title: 'NGÔN NGỮ HỌC ỨNG DỤNG & PHƯƠNG PHÁP GIẢNG DẠY TIẾNG ANH',
+        subtitle: 'Tổng hợp lý thuyết cốt lõi về Thụ đắc ngôn ngữ thứ hai (SLA), Phương pháp Giao tiếp (CLT), Đánh giá năng lực ngôn ngữ và Phát triển 4 kỹ năng.',
+        enableEssay: true,
+        topics: [
+          {
+            id: 't1',
+            number: '01',
+            kicker: 'SECOND LANGUAGE ACQUISITION',
+            title: 'Thuyết Thụ đắc Ngôn ngữ của Stephen Krashen (Monitor Model)',
+            summary: 'Stephen Krashen phân biệt rạch ròi giữa "Thụ đắc" (Acquisition - quá trình tiềm thức, tự nhiên như trẻ học tiếng mẹ đẻ) và "Học tập" (Learning - quá trình có ý thức về quy tắc ngữ pháp). Cốt lõi của sự tiến bộ ngôn ngữ nằm ở Giả thuyết Đầu vào (Input Hypothesis: i + 1) và Bộ lọc Cảm xúc (Affective Filter).',
+            example: 'Ví dụ thực tế sinh viên: Khi bạn xem phim tiếng Anh có phụ đề tiếng Anh và hiểu được 85% nội dung, 15% từ vựng mới còn lại đoán được qua ngữ cảnh chính là vùng "i + 1". Ngược lại, khi bị gọi lên bảng kiểm tra đột xuất trong tâm trạng lo âu, "bộ lọc cảm xúc" tăng cao khiến bạn quên sạch từ vựng dù đã học thuộc lòng.',
+            hints: [
+              'Gợi ý 1: Hãy phân biệt hai khái niệm nền tảng: Acquisition (tiềm thức) và Learning (ý thức). Vai trò của ngữ pháp chỉ đóng vai trò như một "bộ giám sát" (Monitor).',
+              'Gợi ý 2: Công thức "i + 1" nghĩa là gì? "i" là trình độ hiện tại của người học, "+ 1" là kiến thức ngôn ngữ cao hơn một bậc nhưng vẫn hiểu được nhờ ngữ cảnh.',
+              'Kết luận cốt lõi: Để dạy và học ngoại ngữ hiệu quả, cần tạo môi trường ít căng thẳng (Low Affective Filter) và cung cấp đầu vào dễ hiểu (Comprehensible Input i + 1) thay vì chỉ nhồi nhét quy tắc.'
+            ],
+            miniQuiz: {
+              question: 'Theo giả thuyết Input Hypothesis (i + 1) của Krashen, yếu tố "+ 1" đại diện cho điều gì?',
+              options: [
+                'Một giờ học ngữ pháp chuyên sâu mỗi ngày',
+                'Cấu trúc ngôn ngữ vượt nhẹ trên trình độ hiện tại nhưng có thể hiểu qua ngữ cảnh',
+                'Việc dịch trực tiếp từ tiếng mẹ đẻ sang tiếng Anh',
+                'Số lượng bài kiểm tra định kỳ trong một học kỳ'
+              ],
+              correctIndex: 1,
+              explanation: 'Chính xác! "i" là năng lực ngôn ngữ hiện tại, và "+ 1" là đầu vào ngôn ngữ (Comprehensible Input) cao hơn một nấc mà người học giải mã được nhờ ngữ cảnh.'
+            }
+          },
+          {
+            id: 't2',
+            number: '02',
+            kicker: 'TEACHING METHODOLOGY',
+            title: 'Đường hướng Giao tiếp (Communicative Language Teaching - CLT)',
+            summary: 'CLT đặt "Năng lực giao tiếp" (Communicative Competence - Canale & Swain) làm mục tiêu tối thượng thay vì chỉ đạt độ chính xác ngữ pháp (Grammatical Accuracy). Ngôn ngữ được học thông qua việc sử dụng nó để thực hiện các chức năng thực tế (mời, từ chối, thương lượng, trình bày).',
+            example: 'Ví dụ thực tế sinh viên: Thay vì yêu cầu cả lớp lặp lại đồng thanh mẫu câu "Could you tell me the way to the station?" 20 lần (Audio-Lingual Method), giảng viên CLT phát cho sinh viên A một bản đồ thiếu địa điểm và sinh viên B một bản đồ đầy đủ để hai bạn tự hỏi - đáp hoàn thành nhiệm vụ (Information Gap).',
+            hints: [
+              'Gợi ý 1: Nhớ lại 4 thành tố của Năng lực giao tiếp (Canale & Swain): Grammatical, Sociolinguistic, Discourse, và Strategic competence.',
+              'Gợi ý 2: Trong lớp học CLT, giáo viên đóng vai trò là người điều phối (Facilitator) chứ không phải trung tâm thuyết giảng độc thoại.',
+              'Kết luận cốt lõi: CLT cân bằng giữa độ trôi chảy (Fluency) và độ chính xác (Accuracy), ưu tiên các hoạt động có tính tương tác thật như Information Gap, Role-play và Problem-solving.'
+            ],
+            miniQuiz: {
+              question: 'Hoạt động nào sau đây mang đặc trưng rõ nét nhất của phương pháp CLT?',
+              options: [
+                'Chép phạt cấu trúc câu bị động 10 lần',
+                'Dịch một đoạn văn cổ từ tiếng Anh sang tiếng Việt',
+                'Hoạt động khoảng trống thông tin (Information Gap) yêu cầu hai sinh viên trao đổi để hoàn thiện dữ liệu',
+                'Nghe băng và lặp lại máy móc từng câu đơn lẻ'
+              ],
+              correctIndex: 2,
+              explanation: 'Information Gap tạo ra nhu cầu giao tiếp thực sự (genuine communication) vì mỗi người nắm giữ thông tin mà người kia chưa biết.'
+            }
+          },
+          {
+            id: 't3',
+            number: '03',
+            kicker: 'TASK-BASED LEARNING',
+            title: 'Học tập Dựa trên Nhiệm vụ (Task-Based Language Teaching - TBLT)',
+            summary: 'TBLT là một nhánh phát triển sâu của CLT, trong đó đơn vị trung tâm của bài học là một "Nhiệm vụ" (Task) có mục tiêu phi ngôn ngữ rõ ràng. Cấu trúc bài giảng chuẩn gồm 3 giai đoạn: Pre-task (Chuẩn bị), Task Cycle (Thực hiện nhiệm vụ - Lập kế hoạch - Báo cáo) và Language Focus (Phân tích ngôn ngữ).',
+            example: 'Ví dụ thực tế sinh viên: Giảng viên giao nhiệm vụ "Lên kế hoạch chuyến du lịch Đà Lạt 3 ngày 2 đêm cho nhóm 4 người với ngân sách 5 triệu đồng bằng tiếng Anh". Sinh viên phải thảo luận, tính toán, thuyết trình phương án (Task Cycle), sau đó giảng viên mới hệ thống lại các cấu trúc câu điều kiện và từ vựng chi phí đã dùng (Language Focus).',
+            hints: [
+              'Gợi ý 1: Điểm khác biệt lớn của TBLT so với PPP (Presentation - Practice - Production) là ngữ pháp được phân tích SAU khi người học đã nỗ lực hoàn thành nhiệm vụ.',
+              'Gợi ý 2: Một "Task" chuẩn theo Rod Ellis phải tập trung vào ý nghĩa (Meaning-focused) và có kết quả đầu ra cụ thể (Outcome).',
+              'Kết luận cốt lõi: TBLT giúp sinh viên dùng tiếng Anh như một công cụ giải quyết vấn đề thực tiễn, thúc đẩy động lực nội tại mạnh mẽ.'
+            ],
+            miniQuiz: {
+              question: 'Trong chu trình bài dạy TBLT của Jane Willis, phần phân tích cấu trúc ngữ pháp (Language Focus) diễn ra ở đâu?',
+              options: [
+                'Ngay đầu tiết học trước khi sinh viên nói',
+                'Ở giai đoạn cuối cùng, sau khi sinh viên đã thực hiện và báo cáo nhiệm vụ',
+                'Không bao giờ dạy ngữ pháp trong TBLT',
+                'Chỉ giao về nhà tự đọc'
+              ],
+              correctIndex: 1,
+              explanation: 'Trong TBLT, Language Focus nằm ở bước cuối giúp sinh viên đối chiếu và tinh chỉnh ngôn ngữ sau khi đã trải nghiệm nhu cầu sử dụng thực tế.'
+            }
+          },
+          {
+            id: 't4',
+            number: '04',
+            kicker: 'LANGUAGE ASSESSMENT',
+            title: 'Đánh giá Năng lực Ngôn ngữ (Validity, Reliability & Washback)',
+            summary: 'Một bài kiểm tra ngoại ngữ chuẩn mực cần đảm bảo 5 nguyên tắc của H. Douglas Brown: Tính thực tiễn (Practicality), Độ tin cậy (Reliability), Tính giá trị (Validity), Tính chân thực (Authenticity) và Tác động ngược (Washback).',
+            example: 'Ví dụ thực tế sinh viên: Nếu môn học tên là "Kỹ năng Nói tiếng Anh thương mại" nhưng đề thi cuối kỳ lại chỉ bắt sinh viên làm 100 câu trắc nghiệm chia động từ trên giấy, bài thi đó vi phạm nghiêm trọng "Construct Validity" (Tính giá trị cấu trúc) và tạo ra "Negative Washback" (sinh viên bỏ luyện nói để cày ngữ pháp).',
+            hints: [
+              'Gợi ý 1: Reliability (Độ tin cậy) liên quan đến tính nhất quán của điểm số (ví dụ: có Rubric chấm rõ ràng).',
+              'Gợi ý 2: Validity (Tính giá trị) trả lời câu hỏi: Bài thi có đo lường đúng cái cần đo hay không?',
+              'Kết luận cốt lõi: Đánh giá tiến trình (Formative Assessment) kết hợp với tiêu chí chấm minh bạch (Analytic Rubric) tạo ra tác động ngược tích cực (Positive Washback) cho việc học.'
+            ],
+            miniQuiz: {
+              question: 'Khi đề thi thiết kế sát thực tế giúp sinh viên tích cực luyện tập đúng kỹ năng cần thiết trên lớp, hiện tượng này gọi là gì?',
+              options: [
+                'Positive Washback (Tác động ngược tích cực)',
+                'Interlanguage Fossilization (Hóa thạch ngôn ngữ trung gian)',
+                'Practicality (Tính thực tiễn)',
+                'Rote Memorization (Học vẹt)'
+              ],
+              correctIndex: 0,
+              explanation: 'Washback là ảnh hưởng của việc kiểm tra/thi cử lên hoạt động dạy và học. Đề thi tốt sẽ tạo ra Positive Washback.'
+            }
+          },
+          {
+            id: 't5',
+            number: '05',
+            kicker: 'RECEPTIVE & PRODUCTIVE SKILLS',
+            title: 'Xử lý Thông tin Top-Down và Bottom-Up trong Nghe & Đọc',
+            summary: 'Khi tiếp nhận văn bản (Reading) hoặc lời nói (Listening), não bộ vận hành song song hai cơ chế: Bottom-up (giải mã từ âm vị, từ vựng, cụm từ lên câu) và Top-down (dùng kiến thức nền - Schema, bối cảnh và dự đoán để hiểu tổng thể).',
+            example: 'Ví dụ thực tế sinh viên: Khi nghe bản tin thời tiết tiếng Anh ở sân bay ồn ào, bạn không nghe rõ từng giới từ nhưng nhờ nghe được từ khóa "Flight VN214", "Delayed", "15:30" kết hợp kiến thức đi máy bay (Top-down Schema), bạn vẫn hiểu chính xác chuyến bay bị hoãn đến 15h30.',
+            hints: [
+              'Gợi ý 1: Bottom-up đi từ chi tiết nhỏ (âm thanh, chữ cái, từ vựng) lên ý nghĩa lớn.',
+              'Gợi ý 2: Top-down đi từ bức tranh tổng thể, kinh nghiệm sống (Schema Theory) xuống để đoán nghĩa chi tiết.',
+              'Kết luận cốt lõi: Kỹ thuật Skimming (đọc lướt lấy ý chính) thiên về Top-down, trong khi giải mã nối âm (Connected Speech) thiên về Bottom-up. Người học giỏi kết hợp linh hoạt cả hai (Interactive Model).'
+            ],
+            miniQuiz: {
+              question: 'Hoạt động yêu cầu sinh viên nhìn tiêu đề và hình ảnh bài báo để dự đoán nội dung trước khi đọc thuộc cơ chế nào?',
+              options: [
+                'Bottom-up processing',
+                'Top-down processing',
+                'Grammar-Translation',
+                'Mechanical drilling'
+              ],
+              correctIndex: 1,
+              explanation: 'Dự đoán dựa trên tiêu đề, hình ảnh và kiến thức nền (Schema) là chiến lược đặc trưng của xử lý Top-down.'
+            }
+          }
+        ],
+        // 50 câu trắc nghiệm bám sát 5 chuyên đề trên
+        quizzes: generateTesol50Quizzes(),
+        essays: [
+          {
+            id: 'e1',
+            topic: 'Chuyên đề 01 • SLA',
+            question: 'Phân tích sự khác biệt giữa "Acquisition" (Thụ đắc) và "Learning" (Học tập) theo quan điểm của Stephen Krashen, đồng thời giải thích vai trò của "Affective Filter" (Bộ lọc cảm xúc) trong lớp học ngoại ngữ.',
+            coreKeywords: ['Acquisition', 'Learning', 'tiềm thức', 'ý thức', 'Affective Filter', 'Comprehensible Input', 'i + 1'],
+            synonymGroups: [
+              ['tiềm thức', 'tự nhiên', 'vô thức', 'subconscious'],
+              ['ý thức', 'quy tắc', 'ngữ pháp', 'conscious'],
+              ['lo âu', 'căng thẳng', 'tự tin', 'động lực', 'tâm lý'],
+              ['đầu vào dễ hiểu', 'ngữ cảnh', 'i + 1']
+            ],
+            sampleAnswer: 'Theo Stephen Krashen, Acquisition (Thụ đắc) là quá trình tiếp nhận ngôn ngữ một cách tự nhiên, tiềm thức thông qua giao tiếp thực tế tương tự trẻ em học tiếng mẹ đẻ. Ngược lại, Learning (Học tập) là quá trình học có ý thức về các quy tắc ngữ pháp và chỉ đóng vai trò như một bộ giám sát (Monitor). Để người học tiếp nhận tốt Comprehensible Input (i + 1), giáo viên cần giảm thiểu Affective Filter (Bộ lọc cảm xúc) bằng cách giảm lo âu, tạo môi trường an toàn và tăng động lực tự tin cho sinh viên.'
+          },
+          {
+            id: 'e2',
+            topic: 'Chuyên đề 02 & 03 • CLT & TBLT',
+            question: 'Trình bày mục tiêu cốt lõi của Đường hướng Giao tiếp (CLT) và nêu cấu trúc 3 giai đoạn của một bài giảng theo phương pháp Học tập Dựa trên Nhiệm vụ (TBLT).',
+            coreKeywords: ['Communicative Competence', 'giao tiếp', 'Fluency', 'Accuracy', 'Pre-task', 'Task Cycle', 'Language Focus'],
+            synonymGroups: [
+              ['năng lực giao tiếp', 'tương tác', 'chức năng ngôn ngữ'],
+              ['trôi chảy', 'lưu loát'],
+              ['chính xác', 'đúng ngữ pháp'],
+              ['nhiệm vụ', 'giải quyết vấn đề', 'thực tế']
+            ],
+            sampleAnswer: 'Mục tiêu cốt lõi của CLT là phát triển Năng lực giao tiếp (Communicative Competence) cho người học, cân bằng giữa độ trôi chảy (Fluency) và độ chính xác (Accuracy) thông qua tương tác thực tế. Trong TBLT, một bài giảng chuẩn gồm 3 giai đoạn: (1) Pre-task (giới thiệu chủ đề và chuẩn bị từ vựng nền), (2) Task Cycle (sinh viên thực hiện nhiệm vụ, lập kế hoạch và báo cáo kết quả), và (3) Language Focus (phân tích và luyện tập các cấu trúc ngôn ngữ xuất hiện trong quá trình làm nhiệm vụ).'
+          },
+          {
+            id: 'e3',
+            topic: 'Chuyên đề 04 • Assessment',
+            question: 'Giải thích hai tiêu chí Validity (Tính giá trị) và Reliability (Độ tin cậy) trong kiểm tra đánh giá ngoại ngữ, kèm ví dụ minh họa về Washback (Tác động ngược).',
+            coreKeywords: ['Validity', 'Reliability', 'nhất quán', 'đo lường', 'Rubric', 'Washback'],
+            synonymGroups: [
+              ['đo lường đúng', 'mục tiêu bài thi', 'nội dung'],
+              ['nhất quán', 'ổn định', 'khách quan', 'thang chấm'],
+              ['tác động ngược', 'ảnh hưởng', 'dạy và học']
+            ],
+            sampleAnswer: 'Validity (Tính giá trị) đảm bảo bài kiểm tra đo lường chính xác kỹ năng hoặc kiến thức mà nó dự định đánh giá. Reliability (Độ tin cậy) thể hiện tính nhất quán và ổn định của kết quả chấm điểm, thường được đảm bảo nhờ sử dụng Rubric (thang tiêu chí chấm) rõ ràng. Hai yếu tố này quyết định Washback (Tác động ngược) — tức sự ảnh hưởng của bài thi đến cách giảng dạy của giáo viên và phương pháp ôn tập của sinh viên.'
+          }
+        ]
+      },
+      {
+        id: 'course-pragmatics-02',
+        code: 'ENG-415',
+        shortTitle: 'PRAGMATICS & DISCOURSE',
+        title: 'NGỮ DỤNG HỌC & PHÂN TÍCH DIỄN NGÔN TIẾNG ANH',
+        subtitle: 'Nghiên cứu nghĩa trong ngữ cảnh: Hành động ngôn từ (Speech Acts), Nguyên tắc Cộng tác Grice, Hàm ngôn hội thoại và Chiến lược Lịch sự (Politeness Theory).',
+        enableEssay: true,
+        topics: [
+          {
+            id: 'p1',
+            number: '01',
+            kicker: 'SPEECH ACT THEORY',
+            title: 'Lý thuyết Hành động Ngôn từ (Austin & Searle)',
+            summary: 'J.L. Austin chỉ ra rằng nói năng không chỉ để miêu tả sự thật mà còn là thực hiện một hành động. Mỗi phát ngôn gồm 3 tầng: Locutionary Act (Hành động tạo ngôn - nghĩa đen câu chữ), Illocutionary Act (Hành động tại ngôn - ý định thực sự của người nói) và Perlocutionary Act (Hành động xuyên ngôn - tác động lên người nghe).',
+            example: 'Ví dụ thực tế sinh viên: Trong phòng học máy lạnh bật 18 độ, bạn nói với bạn ngồi cạnh: "Trời ơi, phòng này lạnh như Bắc Cực ấy!". Nghĩa đen (Locutionary) là nhận xét nhiệt độ, nhưng ý định thực sự (Illocutionary - Indirect Speech Act) là nhờ bạn đó tăng nhiệt độ điều hòa lên.',
+            hints: [
+              'Gợi ý 1: Phân biệt Direct Speech Act (hình thức câu khớp chức năng, VD: câu mệnh lệnh dùng để yêu cầu) và Indirect Speech Act (dùng câu trần thuật/nghi vấn để nhờ vả).',
+              'Gợi ý 2: Searle chia hành động tại ngôn thành 5 nhóm: Representatives, Directives, Commissives, Expressives, Declarations.',
+              'Kết luận cốt lõi: Hiểu đúng Illocutionary Force (lực tại ngôn) giúp tránh hiểu lầm giao tiếp liên văn hóa.'
+            ],
+            miniQuiz: {
+              question: 'Khi chủ tọa tuyên bố "I now pronounce you husband and wife", hành động ngôn từ này thuộc nhóm nào của Searle?',
+              options: [
+                'Declarations (Tuyên bố làm thay đổi thực tại xã hội)',
+                'Commissives (Cam kết)',
+                'Expressives (Biểu cảm)',
+                'Directives (Cầu khiến)'
+              ],
+              correctIndex: 0,
+              explanation: 'Declarations là những phát ngôn làm thay đổi ngay lập tức trạng thái/thực tại xã hội khi người nói có đủ thẩm quyền.'
+            }
+          },
+          {
+            id: 'p2',
+            number: '02',
+            kicker: 'GRICEAN PRAGMATICS',
+            title: 'Nguyên tắc Cộng tác & Hàm ngôn Hội thoại (Grice’s Maxims)',
+            summary: 'H.P. Grice đề xuất Nguyên tắc Cộng tác (Cooperative Principle) với 4 phương châm: Quantity (Lượng thông tin vừa đủ), Quality (Chất - nói điều chân thật), Relation (Quan hệ - đúng trọng tâm) và Manner (Cách thức - rõ ràng, tránh mơ hồ). Khi người nói cố ý vi phạm bề mặt một phương châm (Flouting a maxim), Hàm ngôn hội thoại (Conversational Implicature) nảy sinh.',
+            example: 'Ví dụ thực tế sinh viên: Bạn A hỏi: "Cậu thấy bài thuyết trình nhóm mình hôm nay thế nào?". Bạn B đáp: "Ừm, slide phối màu đẹp lắm!". Bạn B cố ý vi phạm phương châm Quantity (không nhận xét nội dung) để tạo hàm ý rằng nội dung bài thuyết trình chưa tốt.',
+            hints: [
+              'Gợi ý 1: Phân biệt "Violating" (vi phạm ngầm để đánh lừa) và "Flouting" (cố ý phô bày sự vi phạm để người nghe suy ra hàm ngôn).',
+              'Gợi ý 2: Hàm ngôn hội thoại có tính chất có thể hủy bỏ (Defeasibility / Cancellability) tùy ngữ cảnh.',
+              'Kết luận cốt lõi: Grice giải thích cách con người "hiểu nhiều hơn những gì được nói ra" (meaning more than is said).'
+            ],
+            miniQuiz: {
+              question: 'Câu nói mỉa mai "Tuyệt vời quá, lại rớt mạng ngay lúc nộp bài!" cố ý vi phạm phương châm nào của Grice?',
+              options: [
+                'Maxim of Quality (Phương châm về Chất - nói điều ngược sự thật để mỉa mai)',
+                'Maxim of Quantity (Phương châm về Lượng)',
+                'Maxim of Manner (Phương châm về Cách thức)',
+                'Không vi phạm phương châm nào'
+              ],
+              correctIndex: 0,
+              explanation: 'Nói điều trái với sự thật ("tuyệt vời" khi gặp sự cố) là cách flouting Maxim of Quality để tạo hàm ngôn mỉa mai (irony).'
+            }
+          },
+          {
+            id: 'p3',
+            number: '03',
+            kicker: 'POLITENESS THEORY',
+            title: 'Lý thuyết Lịch sự & Thể diện (Brown & Levinson)',
+            summary: 'Brown & Levinson xây dựng khái niệm "Thể diện" (Face) gồm 2 mặt: Positive Face (nhu cầu được yêu mến, công nhận, thuộc về nhóm) và Negative Face (nhu cầu được tự do hành động, không bị áp đặt hay làm phiền). Các hành động đe dọa thể diện gọi là FTA (Face-Threatening Acts).',
+            example: 'Ví dụ thực tế sinh viên: Khi nhắn tin xin giảng viên gia hạn deadline nộp tiểu luận (một FTA đe dọa Negative Face của thầy cô), sinh viên dùng Negative Politeness: "Thưa thầy, em rất xin lỗi vì làm phiền thầy, không biết liệu em có thể xin phép nộp muộn 1 ngày do lý do sức khỏe được không ạ?".',
+            hints: [
+              'Gợi ý 1: "Negative" ở đây không mang nghĩa tiêu cực, mà là "quyền tự chủ, không bị xâm phạm không gian cá nhân".',
+              'Gợi ý 2: Có 4 chiến lược thực hiện FTA: Bald on-record, Positive Politeness, Negative Politeness và Off-record (nói bóng gió).',
+              'Kết luận cốt lõi: Lựa chọn chiến lược lịch sự phụ thuộc vào 3 biến số xã hội: Khoảng cách xã hội (D), Quyền lực (P) và Mức độ áp đặt (R).'
+            ],
+            miniQuiz: {
+              question: 'Lời khen "Cậu giỏi thật đấy, bài khó thế mà cũng giải được!" hướng tới việc bảo vệ/bồi đắp loại thể diện nào?',
+              options: [
+                'Positive Face (Thể diện dương tính - nhu cầu được công nhận)',
+                'Negative Face (Thể diện âm tính)',
+                'Bald on-record',
+                'Deixis (Trực chỉ)'
+              ],
+              correctIndex: 0,
+              explanation: 'Lời khen, sự đồng cảm và thể hiện tình bạn đáp ứng Positive Face của người nghe.'
+            }
+          }
+        ],
+        quizzes: generatePragmaticsQuizzes(),
+        essays: [
+          {
+            id: 'pe1',
+            topic: 'Chuyên đề 02 • Gricean Pragmatics',
+            question: 'Trình bày 4 phương châm của Nguyên tắc Cộng tác (Cooperative Principle) của Grice và giải thích cách Hàm ngôn hội thoại (Conversational Implicature) hình thành khi người nói cố ý phá vỡ (flout) một phương châm.',
+            coreKeywords: ['Quantity', 'Quality', 'Relation', 'Manner', 'flout', 'Conversational Implicature', 'ngữ cảnh'],
+            synonymGroups: [
+              ['lượng', 'vừa đủ thông tin'],
+              ['chất', 'chân thật', 'đúng sự thật'],
+              ['quan hệ', 'liên quan', 'trọng tâm'],
+              ['cách thức', 'rõ ràng', 'mạch lạc']
+            ],
+            sampleAnswer: 'Nguyên tắc Cộng tác của Grice gồm 4 phương châm: Quantity (cung cấp lượng thông tin vừa đủ), Quality (nói điều chân thật, có cơ sở), Relation (nói đúng trọng tâm liên quan) và Manner (diễn đạt rõ ràng, mạch lạc). Khi người nói cố ý phá vỡ bề mặt một phương châm (flouting) một cách lộ liễu nhưng vẫn duy trì tinh thần cộng tác, người nghe sẽ dựa vào ngữ cảnh để suy luận ra ý nghĩa hàm ẩn gọi là Conversational Implicature.'
+          }
+        ]
+      }
+    ];
+
+    // Hàm sinh 50 câu trắc nghiệm chuẩn xác cho học phần TESOL & Ngôn ngữ học ứng dụng
+    function generateTesol50Quizzes() {
+      const bank = [
+        // Chuyên đề 1: SLA & Krashen (10 câu)
+        { topic: 'Chuyên đề 01', q: 'Theo Stephen Krashen, quá trình tiếp nhận ngôn ngữ một cách tự nhiên, tiềm thức thông qua giao tiếp thực tế được gọi là gì?', opts: ['Learning', 'Acquisition', 'Monitoring', 'Fossilization'], ans: 1, hint: 'Quá trình này giống cách trẻ em tiếp thu tiếng mẹ đẻ.', exp: 'Acquisition (Thụ đắc) diễn ra trong tiềm thức thông qua tương tác tự nhiên có ý nghĩa.' },
+        { topic: 'Chuyên đề 01', q: 'Trong giả thuyết Monitor Hypothesis của Krashen, kiến thức ngữ pháp học có ý thức đóng vai trò gì?', opts: ['Tạo ra toàn bộ lời nói tự nhiên', 'Kiểm tra và chỉnh sửa đầu ra (Output) khi có đủ thời gian', 'Thay thế hoàn toàn việc nghe hiểu', 'Quyết định tốc độ phát âm'], ans: 1, hint: 'Tên giả thuyết là "Monitor" (Bộ giám sát).', exp: 'Học tập có ý thức (Learning) chỉ đóng vai trò Monitor để rà soát lỗi khi người học có thời gian và tập trung vào hình thức.' },
+        { topic: 'Chuyên đề 01', q: 'Điều kiện nào sau đây KHÔNG cần thiết để kích hoạt bộ giám sát (Monitor) theo Krashen?', opts: ['Người học có đủ thời gian', 'Người học tập trung vào hình thức ngôn ngữ (Focus on form)', 'Người học biết quy tắc ngữ pháp', 'Người học phải sống ở nước bản ngữ'], ans: 3, hint: 'Có 3 điều kiện: Time, Focus on form, Know the rule.', exp: 'Krashen nêu 3 điều kiện kích hoạt Monitor: đủ thời gian, tập trung vào hình thức và nắm được quy tắc.' },
+        { topic: 'Chuyên đề 01', q: 'Ký hiệu "i" trong công thức đầu vào "i + 1" biểu thị điều gì?', opts: ['Trình độ năng lực ngôn ngữ hiện tại của người học', 'Số lượng bài tập về nhà', 'Trình độ của giáo viên bản ngữ', 'Số lần lặp lại từ vựng'], ans: 0, hint: '"i" viết tắt cho interlanguage / current competence.', exp: '"i" là trình độ hiện tại của người học; "+ 1" là cấu trúc mới cao hơn một bậc.' },
+        { topic: 'Chuyên đề 01', q: 'Khi sinh viên cảm thấy lo âu, tự ti hoặc thiếu động lực trong giờ học, trạng thái của "Affective Filter" sẽ như thế nào?', opts: ['Bộ lọc cảm xúc hạ thấp tối đa', 'Bộ lọc cảm xúc tăng cao, cản trở đầu vào đi tới bộ phận thụ đắc (LAD)', 'Bộ lọc cảm xúc biến mất hoàn toàn', 'Tăng khả năng ghi nhớ từ vựng dài hạn'], ans: 1, hint: 'Tâm lý tiêu cực dựng lên bức tường ngăn cản tiếp thu.', exp: 'High Affective Filter ngăn cản Comprehensible Input chạm tới cơ chế thụ đắc ngôn ngữ.' },
+        { topic: 'Chuyên đề 01', q: 'Khái niệm "Interlanguage" (Ngôn ngữ trung gian) được đề xuất bởi nhà ngôn ngữ học nào?', opts: ['Larry Selinker', 'Noam Chomsky', 'B.F. Skinner', 'Michael Halliday'], ans: 0, hint: 'Tác giả bài báo nổi tiếng năm 1972 về hệ thống ngôn ngữ riêng của người học.', exp: 'Larry Selinker (1972) định nghĩa Interlanguage là hệ thống ngôn ngữ trung gian giữa tiếng mẹ đẻ (L1) và ngôn ngữ đích (L2).' },
+        { topic: 'Chuyên đề 01', q: 'Hiện tượng một lỗi sai ngữ pháp hoặc phát âm bám rễ cố định ở người học trưởng thành dù đã được sửa nhiều lần gọi là gì?', opts: ['Scaffolding', 'Fossilization (Hóa thạch ngôn ngữ)', 'Overgeneralization', 'Code-switching'], ans: 1, hint: 'Giống như hóa thạch địa chất không thay đổi theo thời gian.', exp: 'Fossilization là sự ngừng phát triển hoặc cố định hóa các dạng ngôn ngữ sai lệch trong Interlanguage.' },
+        { topic: 'Chuyên đề 01', q: 'Lỗi sai như "He goed to school yesterday" ở người học tiếng Anh phản ánh chiến lược nhận thức nào?', opts: ['Negative L1 Transfer', 'Overgeneralization (Khái quát hóa quá mức quy tắc L2)', 'Avoidance strategy', 'Affective blocking'], ans: 1, hint: 'Áp dụng quy tắc thêm "-ed" cho cả động từ bất quy tắc.', exp: 'Overgeneralization xảy ra khi người học áp dụng quy tắc chuẩn của L2 ("-ed") vào trường hợp ngoại lệ.' },
+        { topic: 'Chuyên đề 01', q: 'Theo Giả thuyết Tương tác (Interaction Hypothesis) của Michael Long, yếu tố nào thúc đẩy thụ đắc ngôn ngữ mạnh mẽ nhất?', opts: ['Học thuộc danh sách từ vựng đơn lẻ', 'Thương lượng ý nghĩa (Negotiation of Meaning) khi gặp sự cố hiểu', 'Nghe giảng một chiều không ngắt lời', 'Làm bài tập điền khuyết trên máy'], ans: 1, hint: 'Xảy ra khi hai người giao tiếp điều chỉnh lời nói để hiểu nhau.', exp: 'Negotiation of Meaning giúp biến đầu vào thành đầu vào dễ hiểu và thu hút sự chú ý vào hình thức ngôn ngữ.' },
+        { topic: 'Chuyên đề 01', q: 'Vùng phát triển gần (Zone of Proximal Development - ZPD) trong học tập ngôn ngữ gắn liền với tên tuổi của ai?', opts: ['Lev Vygotsky', 'Stephen Krashen', 'Dell Hymes', 'J.L. Austin'], ans: 0, hint: 'Nhà tâm lý học văn hóa - xã hội người Nga.', exp: 'Vygotsky đề xuất ZPD: khoảng cách giữa điều người học tự làm được và điều làm được khi có sự hỗ trợ (Scaffolding).' },
+
+        // Chuyên đề 02: Phương pháp giảng dạy & CLT (10 câu)
+        { topic: 'Chuyên đề 02', q: 'Thuật ngữ "Communicative Competence" (Năng lực giao tiếp) được đặt nền móng đầu tiên bởi ai để phản biện Chomsky?', opts: ['Dell Hymes', 'B.F. Skinner', 'Leonard Bloomfield', 'Edward Sapir'], ans: 0, hint: 'Ông nhấn mạnh tính phù hợp xã hội (appropriateness) bên cạnh tính đúng ngữ pháp.', exp: 'Dell Hymes (1972) đưa ra khái niệm Communicative Competence nhằm bổ sung yếu tố ngữ cảnh xã hội vào năng lực ngôn ngữ.' },
+        { topic: 'Chuyên đề 02', q: 'Trong mô hình của Canale & Swain (1980), năng lực sử dụng các chiến lược bù đắp khi bí từ vựng gọi là gì?', opts: ['Grammatical Competence', 'Sociolinguistic Competence', 'Discourse Competence', 'Strategic Competence'], ans: 3, hint: 'Liên quan đến chiến lược xử lý sự cố giao tiếp (paraphrase, cử chỉ...).', exp: 'Strategic Competence là khả năng dùng chiến lược giao tiếp để duy trì hội thoại hoặc bù đắp thiếu hụt ngôn ngữ.' },
+        { topic: 'Chuyên đề 02', q: 'Năng lực liên kết các câu thành một văn bản hoặc đoạn hội thoại mạch lạc (Cohesion & Coherence) thuộc thành tố nào?', opts: ['Discourse Competence (Năng lực diễn ngôn)', 'Phonological Competence', 'Strategic Competence', 'Lexical Competence'], ans: 0, hint: 'Liên quan đến văn bản/diễn ngôn dài hơn cấp độ câu.', exp: 'Discourse Competence là khả năng kết nối các phát ngôn/câu thành diễn ngôn thống nhất, mạch lạc.' },
+        { topic: 'Chuyên đề 02', q: 'Phương pháp Audio-Lingual Method (Nghe - Nói) dựa trên nền tảng tâm lý học nào?', opts: ['Thuyết Hành vi (Behaviorism - Skinner) và Cấu trúc luận', 'Thuyết Kiến tạo xã hội', 'Thuyết Nhân văn', 'Thuyết Đa trí tuệ'], ans: 0, hint: 'Coi học ngôn ngữ là hình thành thói quen qua kích thích - phản ứng - củng cố.', exp: 'Audio-Lingual dựa trên Behaviorism, sử dụng lặp lại khuôn mẫu (pattern drills) để hình thành thói quen ngôn ngữ.' },
+        { topic: 'Chuyên đề 02', q: 'Đặc điểm nổi bật của phương pháp Grammar-Translation Method (Ngữ pháp - Dịch) là gì?', opts: ['Chú trọng giao tiếp khẩu ngữ tự nhiên', 'Dạy bằng tiếng mẹ đẻ, phân tích quy tắc ngữ pháp và dịch văn bản văn học', 'Sử dụng vận động thể chất toàn thân', 'Không bao giờ dùng tiếng mẹ đẻ trên lớp'], ans: 1, hint: 'Phương pháp truyền thống lâu đời nhất trong dạy ngoại ngữ.', exp: 'Grammar-Translation tập trung vào đọc, dịch văn bản và ghi nhớ quy tắc ngữ pháp thông qua tiếng mẹ đẻ.' },
+        { topic: 'Chuyên đề 02', q: 'Phương pháp Total Physical Response (TPR) của James Asher đặc biệt hiệu quả với đối tượng nào?', opts: ['Trẻ em và người mới bắt đầu (Beginner) qua mệnh lệnh kết hợp hành động', 'Sinh viên viết luận văn thạc sĩ', 'Phiên dịch viên cabin chuyên nghiệp', 'Người luyện thi viết học thuật'], ans: 0, hint: 'Kết hợp lời nói với vận động cơ thể (Stand up, Open your book...).', exp: 'TPR giúp giảm căng thẳng cho người mới học bằng cách phản hồi mệnh lệnh ngôn ngữ bằng hành động thể chất.' },
+        { topic: 'Chuyên đề 02', q: 'Trong lớp học CLT, vai trò chính của giáo viên trong giai đoạn sinh viên thảo luận nhóm là gì?', opts: ['Đứng trên bục giảng ngắt lời sửa từng lỗi nhỏ', 'Người điều phối, quan sát và hỗ trợ khi cần (Facilitator & Monitor)', 'Đọc chép toàn bộ đáp án mẫu', 'Rời khỏi lớp học'], ans: 1, hint: 'Lấy người học làm trung tâm (Learner-centered).', exp: 'Giáo viên CLT tạo điều kiện tương tác (Facilitator) và ghi nhận lỗi tiêu biểu để phản hồi sau.' },
+        { topic: 'Chuyên đề 02', q: 'Tài liệu chân thực (Authentic Materials) trong giảng dạy tiếng Anh là gì?', opts: ['Sách giáo khoa biên soạn riêng cho người học ngoại ngữ', 'Tài liệu thực tế được tạo ra cho người bản ngữ (báo chí, thực đơn, vé tàu, podcast)', 'Bảng chia động từ bất quy tắc', 'Đề thi thử trắc nghiệm'], ans: 1, hint: 'Không phải viết ra chỉ để dạy ngữ pháp.', exp: 'Authentic Materials giúp người học tiếp xúc với ngôn ngữ sống động như ngoài đời thực.' },
+        { topic: 'Chuyên đề 02', q: 'Sự khác biệt cơ bản giữa "Fluency" (Độ trôi chảy) và "Accuracy" (Độ chính xác) trong luyện nói là gì?', opts: ['Fluency ưu tiên dòng chảy ý nghĩa tự nhiên; Accuracy ưu tiên đúng cấu trúc, phát âm', 'Fluency chỉ dành cho viết; Accuracy chỉ dành cho nghe', 'Hai khái niệm này hoàn toàn đồng nghĩa', 'Accuracy không cần thiết trong giao tiếp'], ans: 0, hint: 'Một bên nhấn mạnh thông điệp liên tục, một bên nhấn mạnh chuẩn xác hình thức.', exp: 'Cân bằng Fluency và Accuracy giúp người học vừa tự tin diễn đạt trôi chảy vừa đảm bảo chuẩn mực ngôn ngữ.' },
+        { topic: 'Chuyên đề 02', q: 'Mô hình bài dạy truyền thống PPP gồm 3 bước nào?', opts: ['Presentation - Practice - Production', 'Pre-task - Planning - Post-task', 'Preview - Process - Publish', 'Preparation - Participation - Performance'], ans: 0, hint: 'Giới thiệu kiến thức -> Luyện tập có kiểm soát -> Sản sinh tự do.', exp: 'PPP là chuỗi Presentation (Trình bày) -> Practice (Luyện tập) -> Production (Vận dụng).' },
+
+        // Chuyên đề 03: TBLT & Thiết kế hoạt động (10 câu)
+        { topic: 'Chuyên đề 03', q: 'Theo Rod Ellis, tiêu chí quan trọng nhất phân biệt một "Task" (Nhiệm vụ) với một "Exercise" (Bài tập ngữ pháp) là gì?', opts: ['Task tập trung chính vào ý nghĩa (Meaning-focused) và có kết quả giao tiếp cụ thể', 'Task luôn dài hơn 3 trang giấy', 'Exercise chỉ làm theo nhóm', 'Task không bao giờ sử dụng tiếng Anh'], ans: 0, hint: 'Exercise tập trung thao tác hình thức câu; Task dùng ngôn ngữ để đạt mục tiêu thực tế.', exp: 'Task đòi hỏi người học huy động nguồn lực ngôn ngữ để giải quyết vấn đề và tạo ra sản phẩm/kết quả.' },
+        { topic: 'Chuyên đề 03', q: 'Hoạt động "Jigsaw Task" (Nhiệm vụ ghép mảnh) vận hành theo nguyên tắc nào?', opts: ['Mỗi thành viên giữ một mảnh thông tin riêng biệt và phải tổng hợp lại mới giải được bài toán', 'Cả lớp cùng chép một đoạn văn giống nhau', 'Giáo viên giải thích toàn bộ nội dung trước', 'Sinh viên làm việc hoàn toàn độc lập không trao đổi'], ans: 0, hint: 'Tương tự trò chơi ghép tranh: thiếu một mảnh sẽ không hoàn chỉnh.', exp: 'Jigsaw tạo sự phụ thuộc tích cực (positive interdependence), buộc mọi thành viên đều phải nói và nghe.' },
+        { topic: 'Chuyên đề 03', q: 'Trong khung TBLT của Jane Willis, giai đoạn "Pre-task" nhằm mục đích gì?', opts: ['Chấm điểm tổng kết cuối kỳ', 'Giới thiệu chủ đề, kích hoạt kiến thức nền và từ vựng hữu ích cho nhiệm vụ', 'Sửa toàn bộ lỗi ngữ pháp của sinh viên', 'Yêu cầu sinh viên viết bài luận 500 từ'], ans: 1, hint: 'Bước khởi động giúp sinh viên hiểu rõ yêu cầu nhiệm vụ.', exp: 'Pre-task giúp người học nắm rõ mục tiêu nhiệm vụ và gợi mở vốn từ vựng cần thiết.' },
+        { topic: 'Chuyên đề 03', q: 'Tại sao giai đoạn "Planning" (Lập kế hoạch báo cáo) lại quan trọng trong Task Cycle?', opts: ['Giúp sinh viên trau chuốt độ chính xác ngôn ngữ trước khi trình bày trước cả lớp', 'Để sinh viên có thời gian nghỉ giải lao', 'Để giáo viên điểm danh', 'Để dịch bài sang tiếng Việt'], ans: 0, hint: 'Khi biết sắp phải thuyết trình công khai, người học tự giác chú ý đến ngữ pháp và từ vựng hơn.', exp: 'Áp lực trình bày công khai ở bước Report thúc đẩy sinh viên nâng cấp độ chính xác ngôn ngữ trong bước Planning.' },
+        { topic: 'Chuyên đề 03', q: 'Hoạt động "Opinion Gap" yêu cầu sinh viên làm gì?', opts: ['Bày tỏ quan điểm, thái độ cá nhân và bảo vệ lập luận về một vấn đề mở', 'Điền giới từ vào chỗ trống', 'Đọc to bảng phiên âm quốc tế IPA', 'Sắp xếp lại trật tự từ trong câu đơn'], ans: 0, hint: 'Mỗi người có góc nhìn riêng nên tạo ra tranh luận tự nhiên.', exp: 'Opinion Gap kích thích tư duy phản biện và sử dụng ngôn ngữ lập luận thuyết phục.' },
+        { topic: 'Chuyên đề 03', q: 'Kỹ thuật "Scaffolding" (Giàn giáo hỗ trợ) trong giảng dạy có đặc điểm gì?', opts: ['Hỗ trợ có định hướng lúc đầu và rút dần khi người học đã tự chủ được nhiệm vụ', 'Làm thay toàn bộ bài tập cho sinh viên', 'Chỉ áp dụng cho sinh viên giỏi nhất lớp', 'Giữ nguyên mức hỗ trợ suốt cả năm học'], ans: 0, hint: 'Giống giàn giáo xây dựng: tháo dỡ dần khi công trình đã vững.', exp: 'Scaffolding cung cấp điểm tựa tạm thời giúp người học vượt qua vùng ZPD và tiến tới tự lập.' },
+        { topic: 'Chuyên đề 03', q: 'Câu hỏi kiểm tra mức độ hiểu yêu cầu nhiệm vụ của sinh viên trước khi thảo luận gọi là gì?', opts: ['ICQs (Instruction Checking Questions)', 'CCQs (Concept Checking Questions)', 'MCQs (Multiple Choice Questions)', 'FAQs'], ans: 0, hint: 'Kiểm tra xem sinh viên có hiểu hướng dẫn hoạt động hay không.', exp: 'ICQs (VD: "Are you working alone or in pairs?") giúp đảm bảo sinh viên thực hiện đúng quy trình hoạt động.' },
+        { topic: 'Chuyên đề 03', q: 'Câu hỏi kiểm tra xem sinh viên đã hiểu đúng nghĩa của một từ hoặc cấu trúc ngữ pháp mới chưa gọi là gì?', opts: ['CCQs (Concept Checking Questions)', 'ICQs', 'Placement Test', 'Diagnostic Test'], ans: 0, hint: 'Thay vì hỏi mơ hồ "Do you understand?", giáo viên hỏi câu kiểm tra khái niệm.', exp: 'CCQs kiểm tra trực tiếp bản chất ngữ nghĩa của từ/cấu trúc vừa dạy.' },
+        { topic: 'Chuyên đề 03', q: 'Trong sửa lỗi nói (Error Correction), kỹ thuật "Recast" là gì?', opts: ['Giáo viên lặp lại câu của sinh viên một cách tự nhiên nhưng đã sửa phần lỗi sai mà không làm ngắt mạch giao tiếp', 'Giáo viên la mắng và trừ điểm ngay lập tức', 'Giáo viên yêu cầu sinh viên đứng góc lớp', 'Giáo viên bỏ qua hoàn toàn mọi lỗi'], ans: 0, hint: 'Phản hồi ngầm định, nhẹ nhàng giữ nguyên ý của người nói.', exp: 'Recast cung cấp mẫu câu đúng ngay trong luồng hội thoại tự nhiên (VD: SV: "He go yesterday." -> GV: "Oh, he went yesterday?").' },
+        { topic: 'Chuyên đề 03', q: 'Kỹ thuật "Elicitation" (Gợi mở) trong lớp học mang lại lợi ích gì?', opts: ['Khuyến khích sinh viên tự huy động kiến thức sẵn có thay vì giáo viên giảng giải mọi thứ', 'Tiết kiệm thời gian vì giáo viên nói hết', 'Giúp lớp học im lặng tuyệt đối', 'Chỉ dùng để kiểm tra bài cũ lấy điểm'], ans: 0, hint: 'Đặt câu hỏi gợi ý để sinh viên tự bật ra câu trả lời.', exp: 'Elicitation tăng tính chủ động, giúp giáo viên biết sinh viên đã biết đến đâu để dạy bổ sung.' },
+
+        // Chuyên đề 04: Kiểm tra đánh giá ngôn ngữ (10 câu)
+        { topic: 'Chuyên đề 04', q: 'Hình thức đánh giá diễn ra xuyên suốt quá trình học nhằm cung cấp phản hồi cải thiện việc dạy và học gọi là gì?', opts: ['Formative Assessment (Đánh giá quá trình)', 'Summative Assessment (Đánh giá tổng kết)', 'Placement Test', 'Proficiency Test'], ans: 0, hint: 'Assessment FOR learning.', exp: 'Formative Assessment cung cấp phản hồi liên tục giúp người học điều chỉnh lộ trình học kịp thời.' },
+        { topic: 'Chuyên đề 04', q: 'Kỳ thi IELTS hoặc TOEFL iBT thuộc loại hình kiểm tra nào?', opts: ['Proficiency Test (Bài thi đánh giá năng lực tổng quát)', 'Diagnostic Test (Bài thi chẩn đoán)', 'Achievement Test (Bài thi thành tích cuối chương)', 'Aptitude Test'], ans: 0, hint: 'Không phụ thuộc vào một giáo trình cụ thể nào.', exp: 'Proficiency Test đo lường năng lực sử dụng ngôn ngữ tổng quát so với chuẩn quốc tế.' },
+        { topic: 'Chuyên đề 04', q: 'Bài kiểm tra đầu vào nhằm xếp sinh viên vào các lớp Elementary, Intermediate hay Advanced gọi là gì?', opts: ['Placement Test (Bài kiểm tra xếp lớp)', 'Achievement Test', 'Progress Test', 'Peer Assessment'], ans: 0, hint: 'Xếp đúng trình độ lớp học ngay đầu khóa.', exp: 'Placement Test giúp phân loại người học vào cấp độ lớp phù hợp nhất.' },
+        { topic: 'Chuyên đề 04', q: 'Tiêu chí "Inter-rater Reliability" (Độ tin cậy giữa các giám khảo) đề cập đến điều gì?', opts: ['Hai giám khảo độc lập chấm cùng một bài nói/viết cho điểm số tương đồng nhau', 'Đề thi in rõ nét không mờ chữ', 'Thời gian làm bài đúng 60 phút', 'Bài thi có nhiều hình ảnh minh họa'], ans: 0, hint: 'Tránh tình trạng giám khảo A cho 8 điểm còn giám khảo B cho 5 điểm.', exp: 'Inter-rater Reliability đảm bảo sự thống nhất giữa các người chấm thông qua chuẩn hóa Rubric.' },
+        { topic: 'Chuyên đề 04', q: 'Sự khác biệt giữa "Holistic Rubric" và "Analytic Rubric" trong chấm bài viết/nói là gì?', opts: ['Holistic cho 1 điểm tổng thể; Analytic tách điểm theo từng tiêu chí (Task Response, Coherence, Lexical, Grammar)', 'Holistic chỉ dùng cho trắc nghiệm', 'Analytic không có thang điểm', 'Hai loại rubric này giống hệt nhau'], ans: 0, hint: 'Analytic = phân tích chi tiết từng khía cạnh.', exp: 'Analytic Rubric giúp sinh viên biết rõ mình mạnh ở từ vựng hay yếu ở ngữ pháp để cải thiện.' },
+        { topic: 'Chuyên đề 04', q: 'Khi đề thi trắc nghiệm có quá nhiều câu hỏi đánh đố mẹo vặt ngoài chương trình học, tiêu chí nào bị vi phạm?', opts: ['Content Validity (Tính giá trị nội dung)', 'Practicality (Tính thực tiễn)', 'Scorability', 'Face Validity'], ans: 0, hint: 'Nội dung đề thi không đại diện cho những gì đã dạy.', exp: 'Content Validity đòi hỏi đề thi phải bao quát đúng nội dung và mục tiêu của chương trình học.' },
+        { topic: 'Chuyên đề 04', q: 'Tiêu chí "Practicality" (Tính thực tiễn) của một bài kiểm tra xét đến yếu tố nào?', opts: ['Chi phí, thời gian tổ chức, nhân lực chấm thi và nguồn lực khả thi', 'Độ khó của từ vựng học thuật', 'Tính nghệ thuật của câu hỏi', 'Số lượng từ đồng nghĩa'], ans: 0, hint: 'Một bài thi hay nhưng tốn 5 tiếng chấm cho mỗi thí sinh thì thiếu Practicality.', exp: 'Practicality đảm bảo bài kiểm tra khả thi về mặt thời gian, chi phí và quản lý.' },
+        { topic: 'Chuyên đề 04', q: 'Hoạt động sinh viên tự đối chiếu bài viết của mình với bảng tiêu chí trước khi nộp gọi là gì?', opts: ['Self-assessment (Tự đánh giá)', 'Summative exam', 'Standardized testing', 'Dictation'], ans: 0, hint: 'Phát triển năng lực tự chủ học tập (Learner Autonomy).', exp: 'Self-assessment giúp sinh viên nâng cao nhận thức siêu nhận thức (metacognition) về chất lượng bài làm.' },
+        { topic: 'Chuyên đề 04', q: 'Bài kiểm tra "Cloze Test" truyền thống được thiết kế bằng cách nào?', opts: ['Xóa bỏ đều đặn cứ mỗi từ thứ n (VD: từ thứ 7) trong một đoạn văn để thí sinh điền lại', 'Đọc chính tả từng câu', 'Dịch ngược hai chiều', 'Phỏng vấn trực tiếp 1-1'], ans: 0, hint: 'Kiểm tra năng lực ngôn ngữ tích hợp dựa trên ngữ cảnh đoạn văn.', exp: 'Cloze Test đo khả năng dự đoán từ vựng và cấu trúc ngữ pháp trong ngữ cảnh liên kết.' },
+        { topic: 'Chuyên đề 04', q: 'Hiện tượng "Negative Washback" xảy ra khi nào?', opts: ['Giáo viên bỏ qua kỹ năng giao tiếp thực tế chỉ để luyện mẹo khoanh trắc nghiệm đối phó kỳ thi', 'Sinh viên đạt điểm cao nhờ hiểu sâu bài học', 'Đề thi khuyến khích tư duy phản biện', 'Rubric chấm điểm công khai minh bạch'], ans: 0, hint: 'Tác động tiêu cực của thi cử làm méo mó việc dạy và học.', exp: 'Negative Washback bóp méo mục tiêu giáo dục khi việc dạy chỉ chạy theo mẹo thi.' },
+
+        // Chuyên đề 05: Kỹ năng Nghe - Đọc - Nói - Viết (10 câu)
+        { topic: 'Chuyên đề 05', q: 'Kỹ thuật đọc "Skimming" được sử dụng nhằm mục đích chính nào?', opts: ['Đọc lướt nhanh toàn bài để nắm bắt ý chính tổng quát (Main idea / Gist)', 'Tìm một con số hoặc tên riêng cụ thể', 'Phân tích từng cấu trúc ngữ pháp phức tạp', 'Học thuộc lòng từng câu'], ans: 0, hint: 'Nhìn bao quát bề mặt như hớt váng sữa.', exp: 'Skimming tập trung vào tiêu đề, câu chủ đề (topic sentences) để nắm ý chính nhanh.' },
+        { topic: 'Chuyên đề 05', q: 'Kỹ thuật đọc "Scanning" phù hợp nhất cho nhiệm vụ nào sau đây?', opts: ['Tra cứu giờ khởi hành của một chuyến tàu cụ thể trên bảng lịch trình', 'Cảm nhận giọng điệu mỉa mai của tác giả tiểu thuyết', 'Tóm tắt luận điểm chính của toàn bộ cuốn sách', 'Đánh giá tính thuyết phục của bài xã luận'], ans: 0, hint: 'Quét mắt thật nhanh để tìm từ khóa hoặc số liệu mục tiêu.', exp: 'Scanning giúp định vị thông tin chi tiết cụ thể mà không cần đọc hiểu toàn bộ văn bản.' },
+        { topic: 'Chuyên đề 05', q: 'Theo lý thuyết Lược đồ (Schema Theory) trong đọc hiểu, "Content Schema" là gì?', opts: ['Kiến thức nền của người đọc về chủ đề/nội dung văn bản đề cập', 'Kiến thức về cấu trúc bố cục của thể loại văn bản (VD: cấu trúc bài báo khoa học)', 'Bảng quy tắc chia thì động từ', 'Bảng chữ cái phiên âm'], ans: 0, hint: 'Content = nội dung kiến thức thế giới; Formal = cấu trúc thể loại.', exp: 'Content Schema là vốn hiểu biết sẵn có về lĩnh vực/chủ đề giúp người đọc giải mã văn bản nhanh hơn.' },
+        { topic: 'Chuyên đề 05', q: 'Trong giảng dạy kỹ năng Nghe, tại sao người học thường không nhận ra từ quen thuộc khi người bản ngữ nói nhanh?', opts: ['Do các hiện tượng ngữ âm liên kết (Connected Speech) như nối âm, nuốt âm, đồng hóa âm', 'Do người bản ngữ dùng từ cổ', 'Do từ đó không có trong từ điển', 'Do thiếu kỹ năng viết chính tả'], ans: 0, hint: 'VD: "Want to" -> "Wanna", "Next day" -> /neks deɪ/.', exp: 'Connected Speech làm biến đổi hình thái âm thanh của từ riêng lẻ trong chuỗi lời nói tự nhiên.' },
+        { topic: 'Chuyên đề 05', q: 'Đường hướng "Process Writing" (Viết theo tiến trình) nhấn mạnh điều gì?', opts: ['Quá trình lên ý tưởng (Brainstorming), lập dàn ý, viết nháp (Drafting), phản hồi và chỉnh sửa (Revising & Editing)', 'Chỉ chấm duy nhất bản nộp cuối cùng và không cho sửa lại', 'Chép mẫu bài văn có sẵn', 'Chỉ kiểm tra lỗi chính tả'], ans: 0, hint: 'Coi viết là một quá trình tư duy lặp lại (recursive process).', exp: 'Process Writing giúp người học phát triển ý tưởng từng bước thông qua phản hồi của bạn học và giáo viên.' },
+        { topic: 'Chuyên đề 05', q: 'Đường hướng "Genre-based Writing" (Viết dựa trên thể loại) tập trung giúp người học điều gì?', opts: ['Nắm vững mục đích giao tiếp, cấu trúc bố cục và đặc trưng ngôn ngữ của từng thể loại (VD: Email xin việc, Báo cáo, Thư phàn nàn)', 'Chỉ viết truyện ngắn hư cấu', 'Bỏ qua hoàn toàn đối tượng độc giả', 'Không cần quan tâm văn phong trang trọng hay thân mật'], ans: 0, hint: 'Mỗi thể loại văn bản phục vụ một cộng đồng diễn ngôn (discourse community) riêng.', exp: 'Genre Approach giúp sinh viên viết đúng chuẩn mực của từng thể loại học thuật và nghề nghiệp.' },
+        { topic: 'Chuyên đề 05', q: 'Hoạt động "Extensive Reading" (Đọc mở rộng) có nguyên tắc cốt lõi nào?', opts: ['Người học tự chọn sách truyện phù hợp trình độ, đọc số lượng lớn vì niềm vui và hiểu tổng thể', 'Đọc một đoạn văn 10 dòng và phân tích ngữ pháp trong 2 tiếng', 'Bắt buộc tra từ điển mọi từ mới gặp phải', 'Chỉ đọc tài liệu luật pháp khô khan'], ans: 0, hint: 'Đọc nhiều, đọc thoải mái để tích lũy từ vựng tự nhiên.', exp: 'Extensive Reading xây dựng tốc độ đọc, vốn từ vựng ngẫu nhiên và thói quen đọc suốt đời.' },
+        { topic: 'Chuyên đề 05', q: 'Khái niệm "Collocation" trong giảng dạy từ vựng tiếng Anh đề cập đến điều gì?', opts: ['Sự kết hợp từ tự nhiên theo thói quen của người bản ngữ (VD: "make a decision", "heavy rain")', 'Nguồn gốc lịch sử của từ', 'Cách phát âm trọng âm từ', 'Từ trái nghĩa hoàn toàn'], ans: 0, hint: 'Tại sao nói "heavy rain" chứ không nói "strong rain"?', exp: 'Collocation là các cụm từ thường đi kèm với nhau một cách tự nhiên, giúp diễn đạt chuẩn xác như người bản ngữ.' },
+        { topic: 'Chuyên đề 05', q: 'Khi dạy một từ vựng mới toàn diện theo Nation (2001), giáo viên cần giúp sinh viên nắm 3 khía cạnh nào?', opts: ['Form (Hình thức phát âm/chính tả) - Meaning (Ý nghĩa) - Use (Cách dùng ngữ pháp/ngữ cảnh)', 'Định nghĩa tiếng Việt - Số chữ cái - Tên tác giả', 'Chỉ cần viết đúng chính tả', 'Chỉ cần đọc to 3 lần'], ans: 0, hint: 'Hình thức + Ý nghĩa + Cách sử dụng.', exp: 'Biết một từ trọn vẹn bao gồm Form (spoken/written), Meaning và Use (collocation, register).' },
+        { topic: 'Chuyên đề 05', q: 'Trong mô hình Interactive Reading (Đọc tương tác), quá trình đọc hiểu diễn ra như thế nào?', opts: ['Kết hợp đồng thời và linh hoạt cả xử lý Bottom-up (từ vựng, cú pháp) lẫn Top-down (kiến thức nền, dự đoán)', 'Chỉ dùng Bottom-up từ đầu đến cuối', 'Chỉ đoán mò mà không cần đọc chữ', 'Đọc từ cuối trang lên đầu trang'], ans: 0, hint: 'Sự tương tác hai chiều giữa văn bản và tư duy người đọc.', exp: 'Interactive Model khẳng định người đọc giỏi phối hợp nhịp nhàng giữa giải mã chi tiết và suy luận ngữ cảnh.' }
+      ];
+
+      return bank.map((item, idx) => ({
+        id: `q-${idx + 1}`,
+        code: String(idx + 1).padStart(3, '0'),
+        topic: item.topic,
+        question: item.q,
+        options: item.opts,
+        correctIndex: item.ans,
+        hint: item.hint,
+        explanation: item.exp
+      }));
+    }
+
+    function generatePragmaticsQuizzes() {
+      const bank = [
+        { topic: 'Chuyên đề 01', q: 'Theo J.L. Austin, hành động tạo ra một chuỗi âm thanh có nghĩa ngữ pháp bề mặt gọi là gì?', opts: ['Locutionary Act', 'Illocutionary Act', 'Perlocutionary Act', 'Speech Event'], ans: 0, hint: 'Nghĩa đen nguyên văn của câu nói.', exp: 'Locutionary Act là hành động phát ngôn tạo ra câu có nghĩa tường minh.' },
+        { topic: 'Chuyên đề 01', q: 'Tác động thực tế lên tâm lý hoặc hành động của người nghe sau khi nghe phát ngôn (VD: thuyết phục được ai đó) gọi là gì?', opts: ['Perlocutionary Act', 'Locutionary Act', 'Deixis', 'Presupposition'], ans: 0, hint: 'Hiệu quả/hệ quả của lời nói đối với người nghe.', exp: 'Perlocutionary Act là hiệu lực xuyên ngôn tác động lên người tiếp nhận.' },
+        { topic: 'Chuyên đề 01', q: 'Câu "Can you pass the salt?" trên bàn ăn là ví dụ kinh điển của hiện tượng nào?', opts: ['Indirect Speech Act (Hành động ngôn từ gián tiếp)', 'Direct Question về khả năng thể chất', 'Commissive Act', 'Declaration'], ans: 0, hint: 'Hình thức câu hỏi nhưng chức năng là nhờ vả.', exp: 'Dùng cấu trúc nghi vấn để thực hiện hành động cầu khiến (Directive) một cách lịch sự.' },
+        { topic: 'Chuyên đề 02', q: 'Phương châm "Maxim of Quantity" của Grice yêu cầu điều gì?', opts: ['Đóng góp lượng thông tin vừa đủ như yêu cầu, không thừa không thiếu', 'Nói thật nhiều chi tiết càng tốt', 'Chỉ trả lời Có hoặc Không', 'Luôn dùng từ ngữ hoa mỹ'], ans: 0, hint: 'Vừa đủ thông tin cần thiết.', exp: 'Maxim of Quantity đòi hỏi cung cấp đủ thông tin và không cung cấp nhiều hơn mức cần thiết.' },
+        { topic: 'Chuyên đề 02', q: 'Khi A hỏi "Cậu có đi dự tiệc tối nay không?" và B trả lời "Tớ phải ôn thi sáng mai", B đang tạo hàm ngôn dựa trên phương châm nào?', opts: ['Maxim of Relation (Phương châm Quan hệ)', 'Maxim of Quality', 'Maxim of Manner', 'Maxim of Politeness'], ans: 0, hint: 'Câu trả lời có vẻ không liên quan trực tiếp nhưng người nghe suy ra là "Không đi được".', exp: 'Người nghe giả định B vẫn tuân thủ Maxim of Relation nên suy luận ra hàm ý từ chối.' },
+        { topic: 'Chuyên đề 03', q: 'Trong lý thuyết của Brown & Levinson, "Negative Face" là gì?', opts: ['Nhu cầu được tự do hành động, tự chủ và không bị người khác áp đặt/làm phiền', 'Sự mất mặt khi bị chê bai trước đám đông', 'Nhu cầu được khen ngợi', 'Thái độ bi quan của người nói'], ans: 0, hint: 'Quyền tự chủ và không gian riêng tư.', exp: 'Negative Face là mong muốn hành động của bản thân không bị cản trở bởi người khác.' },
+        { topic: 'Chuyên đề 03', q: 'Từ "tomorrow", "here", "she" trong câu "She will meet you here tomorrow" thuộc hiện tượng ngữ dụng nào?', opts: ['Deixis (Trực chỉ - chỉ xuất)', 'Entailment', 'Metaphor', 'Tautology'], ans: 0, hint: 'Chỉ xác định được nghĩa khi biết người nói, thời điểm và địa điểm phát ngôn.', exp: 'Deixis (Person, Spatial, Temporal deixis) gắn chặt phát ngôn với ngữ cảnh tình huống.' },
+        { topic: 'Chuyên đề 03', q: 'Câu "John has stopped smoking" mang tiền giả định (Presupposition) nào?', opts: ['John đã từng hút thuốc trước đây', 'John chưa bao giờ hút thuốc', 'John sẽ hút thuốc lại vào ngày mai', 'John bị bệnh phổi'], ans: 0, hint: 'Dù phủ định thành "John hasn\'t stopped smoking", tiền giả định này vẫn đúng.', exp: 'Động từ biến đổi trạng thái "stop" kích hoạt tiền giả định về trạng thái trước đó.' }
+      ];
+
+      return bank.map((item, idx) => ({
+        id: `pq-${idx + 1}`,
+        code: String(idx + 1).padStart(3, '0'),
+        topic: item.topic,
+        question: item.q,
+        options: item.opts,
+        correctIndex: item.ans,
+        hint: item.hint,
+        explanation: item.exp
+      }));
+    }
+
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ AN TOÀN LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'study_playlist_app_state_v1';
+
+    let appState = {
+      activeCourseId: 'course-tesol-01',
+      activeMode: 'review', // 'library' | 'review' | 'quiz' | 'essay'
+      courses: JSON.parse(JSON.stringify(DEFAULT_COURSES)),
+      progress: {
+        // [courseId]: {
+        //   mastery: { [topicId]: 'unclear' | 'partial' | 'mastered' },
+        //   miniQuizAnswers: { [topicId]: selectedIdx },
+        //   quizAnswers: { [quizId]: selectedIdx },
+        //   essayResults: { [essayId]: { text, score, matchedKeywords, missingKeywords, synonymHits } },
+        //   notes: { [topicId]: string }
+        // }
+      }
+    };
+
+    // Biến trạng thái giao diện tạm thời
+    let reviewFilter = 'all';
+    let quizTopicFilter = 'all';
+    let quizStatusFilter = 'all';
+    let activeQuizIndex = 0;
+    let showQuizHint = false;
+    let expandedTopics = { 't1': true, 'p1': true };
+    let hintStepState = {}; // { [topicId]: 0 | 1 | 2 | 3 }
+
+    // Biến Pomodoro
+    let pomoSeconds = 25 * 60;
+    let pomoIsFocus = true;
+    let pomoRunning = false;
+    let pomoInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.courses) && parsed.courses.length > 0) {
+            appState = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn('Không thể đọc localStorage, sử dụng dữ liệu mặc định:', err);
+      }
+      ensureCourseProgress(appState.activeCourseId);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Lỗi lưu localStorage:', err);
+      }
+    }
+
+    function ensureCourseProgress(courseId) {
+      if (!appState.progress[courseId]) {
+        appState.progress[courseId] = {
+          mastery: {},
+          miniQuizAnswers: {},
+          quizAnswers: {},
+          essayResults: {},
+          notes: {}
+        };
+      }
+      return appState.progress[courseId];
+    }
+
+    function getActiveCourse() {
+      return appState.courses.find(c => c.id === appState.activeCourseId) || appState.courses[0];
+    }
+
+    // =========================================================================
+    // 3. THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'border-emerald-700 bg-cream-card text-emerald-900' :
+                      type === 'warning' ? 'border-amber-600 bg-cream-card text-amber-900' :
+                      'border-wine bg-cream-card text-wine';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-editorial text-xs font-medium flex items-center gap-2.5 transition-all duration-300 ${bgClass}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-current shrink-0"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG & RENDER HEADER TỔNG QUAN
+    // =========================================================================
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      saveState();
+
+      const views = ['library', 'review', 'quiz', 'essay'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (el) el.classList.toggle('hidden', v !== mode);
+        if (tab) tab.classList.toggle('active', v === mode);
+      });
+
+      if (mode === 'library') renderLibraryView();
+      if (mode === 'review') renderReviewView();
+      if (mode === 'quiz') renderQuizView();
+      if (mode === 'essay') renderEssayView();
+
+      lucide.createIcons();
+    }
+
+    function selectCourse(courseId) {
+      appState.activeCourseId = courseId;
+      ensureCourseProgress(courseId);
+      activeQuizIndex = 0;
+      showQuizHint = false;
+      reviewFilter = 'all';
+      quizTopicFilter = 'all';
+      quizStatusFilter = 'all';
+      saveState();
+      renderAll();
+      showToast('Đã chuyển sang học phần: ' + getActiveCourse().shortTitle, 'success');
+    }
+
+    function toggleCourseEssaySetting(enabled) {
+      const course = getActiveCourse();
+      course.enableEssay = enabled;
+      saveState();
+      updateHeaderUI();
+      if (appState.activeMode === 'essay') {
+        renderEssayView();
+      }
+      showToast(enabled ? 'Đã bật chế độ Tự luận cho tài liệu này' : 'Đã tắt chế độ Tự luận cho tài liệu này', 'info');
+    }
+
+    function updateHeaderUI() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+
+      // Dropdown chọn khóa học
+      const selector = document.getElementById('course-selector');
+      selector.innerHTML = appState.courses.map(c =>
+        `<option value="${c.id}" ${c.id === course.id ? 'selected' : ''}>${escapeHtml(c.code)} — ${escapeHtml(c.shortTitle)}</option>`
+      ).join('');
+
+      document.getElementById('active-course-title').textContent = course.title;
+      document.getElementById('active-course-subtitle').textContent = course.subtitle;
+      document.getElementById('vinyl-cover-code').textContent = course.code;
+      document.getElementById('vinyl-cover-short').textContent = course.shortTitle;
+
+      // Checkbox & Badge tự luận
+      const essayCheckbox = document.getElementById('toggle-essay-mode');
+      essayCheckbox.checked = !!course.enableEssay;
+
+      const essayBadge = document.getElementById('essay-tab-badge');
+      if (course.enableEssay) {
+        essayBadge.textContent = 'BẬT';
+        essayBadge.className = 'ml-1 px-1.5 py-0.2 text-[10px] rounded-full bg-wine text-white';
+      } else {
+        essayBadge.textContent = 'TẮT';
+        essayBadge.className = 'ml-1 px-1.5 py-0.2 text-[10px] rounded-full bg-roseborder-light text-wine-muted';
+      }
+
+      // Tính tiến độ tổng thể
+      const totalTopics = course.topics.length;
+      const masteredTopics = course.topics.filter(t => prog.mastery[t.id] === 'mastered').length;
+      const partialTopics = course.topics.filter(t => prog.mastery[t.id] === 'partial').length;
+
+      const totalQuizzes = course.quizzes.length;
+      let correctQuizzes = 0;
+      course.quizzes.forEach(q => {
+        if (prog.quizAnswers[q.id] === q.correctIndex) correctQuizzes++;
+      });
+
+      const topicScore = totalTopics > 0 ? ((masteredTopics + partialTopics * 0.5) / totalTopics) * 50 : 0;
+      const quizScore = totalQuizzes > 0 ? (correctQuizzes / totalQuizzes) * 50 : 0;
+      const overallPct = Math.round(topicScore + quizScore);
+
+      document.getElementById('progress-label').textContent = `TIẾN ĐỘ NẮM VỮNG: ${overallPct}%`;
+      document.getElementById('progress-detail').textContent = `${masteredTopics}/${totalTopics} chuyên đề nắm vững • ${correctQuizzes}/${totalQuizzes} câu trắc nghiệm đúng`;
+      document.getElementById('track-count-badge').textContent = `${String(totalTopics).padStart(2, '0')} TRACKS • ${totalQuizzes} Qs`;
+      document.getElementById('overall-progress-bar').style.width = `${overallPct}%`;
+
+      // Cập nhật dropdown chuyên đề trong Sổ tay
+      const noteSelector = document.getElementById('note-topic-selector');
+      if (noteSelector) {
+        noteSelector.innerHTML = course.topics.map(t =>
+          `<option value="${t.id}">Track ${t.number}: ${escapeHtml(t.title)}</option>`
+        ).join('');
+        loadCurrentNote();
+      }
+    }
+
+    // =========================================================================
+    // 5. CHẾ ĐỘ 1: ÔN TẬP TỪNG BƯỚC + KIỂM TRA NHANH TẠI CHỖ
+    // =========================================================================
+    function setReviewFilter(filter) {
+      reviewFilter = filter;
+      ['all', 'unclear', 'partial', 'mastered'].forEach(f => {
+        const btn = document.getElementById(`rev-filter-${f}`);
+        if (!btn) return;
+        if (f === filter) {
+          btn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-wine text-white transition';
+        } else {
+          btn.className = 'px-4 py-1.5 rounded-full text-xs font-medium border border-roseborder bg-cream-bg text-ink hover:border-wine transition';
+        }
+      });
+      renderReviewView();
+    }
+
+    function toggleTopicExpand(topicId) {
+      expandedTopics[topicId] = !expandedTopics[topicId];
+      renderReviewView();
+    }
+
+    function revealNextHint(topicId, maxHints) {
+      const current = hintStepState[topicId] || 0;
+      if (current < maxHints) {
+        hintStepState[topicId] = current + 1;
+        renderReviewView();
+      }
+    }
+
+    function resetHints(topicId) {
+      hintStepState[topicId] = 0;
+      renderReviewView();
+    }
+
+    function answerMiniQuiz(topicId, optionIndex) {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+      prog.miniQuizAnswers[topicId] = optionIndex;
+      saveState();
+      renderReviewView();
+    }
+
+    function setTopicMastery(topicId, level) {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+      prog.mastery[topicId] = level;
+      saveState();
+      updateHeaderUI();
+      renderReviewView();
+      const labels = {
+        unclear: 'Đã đánh dấu: Chưa rõ — Hãy xem lại gợi ý nhé!',
+        partial: 'Đã đánh dấu: Tạm hiểu — Làm thêm trắc nghiệm để củng cố!',
+        mastered: 'Tuyệt vời! Đã nắm vững chuyên đề này.'
+      };
+      showToast(labels[level], level === 'mastered' ? 'success' : 'info');
+    }
+
+    function renderReviewView() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+
+      // Cập nhật số lượng các trạng thái
+      let cUnclear = 0, cPartial = 0, cMastered = 0;
+      course.topics.forEach(t => {
+        const st = prog.mastery[t.id];
+        if (st === 'unclear') cUnclear++;
+        else if (st === 'partial') cPartial++;
+        else if (st === 'mastered') cMastered++;
+      });
+
+      document.getElementById('count-unclear').textContent = cUnclear;
+      document.getElementById('count-partial').textContent = cPartial;
+      document.getElementById('count-mastered').textContent = cMastered;
+      document.getElementById('review-tracks-badge').textContent = `${String(course.topics.length).padStart(2, '0')} TRACKS`;
+
+      const filteredTopics = course.topics.filter(t => {
+        if (reviewFilter === 'all') return true;
+        return prog.mastery[t.id] === reviewFilter;
+      });
+
+      const container = document.getElementById('review-tracklist');
+      if (filteredTopics.length === 0) {
+        container.innerHTML = `
+          <div class="editorial-card p-8 text-center">
+            <p class="text-sm text-wine-muted">Không có chuyên đề nào trong nhóm lọc này.</p>
+            <button onclick="setReviewFilter('all')" class="btn-outline-wine px-4 py-1.5 text-xs font-semibold mt-3">Xem tất cả chuyên đề</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredTopics.map(topic => {
+        const isExpanded = !!expandedTopics[topic.id];
+        const mastery = prog.mastery[topic.id] || '';
+        const revealedCount = hintStepState[topic.id] || 0;
+        const miniAns = prog.miniQuizAnswers[topic.id];
+        const hasAnsweredMini = miniAns !== undefined;
+
+        let statusBadge = `<span class="pill-badge px-2.5 py-0.5 text-[10px]">Chưa đánh giá</span>`;
+        if (mastery === 'unclear') statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-wine border border-roseborder">● Chưa rõ</span>`;
+        if (mastery === 'partial') statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-300">◐ Tạm hiểu</span>`;
+        if (mastery === 'mastered') statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">★ Đã nắm vững</span>`;
+
+        return `
+          <div class="editorial-card overflow-hidden transition-all">
+            <!-- Header từng Track giống m3.png -->
+            <div onclick="toggleTopicExpand('${topic.id}')" class="p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer hover:bg-cream-hover/60 transition">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-9 h-9 rounded-full ${mastery === 'mastered' ? 'bg-emerald-800' : 'bg-wine'} text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  ${escapeHtml(topic.number)}
+                </div>
+                <div class="min-w-0">
+                  <p class="kicker-text text-[10px] truncate">${escapeHtml(topic.kicker)}</p>
+                  <h3 class="font-bold text-sm sm:text-base text-wine uppercase tracking-wide truncate">${escapeHtml(topic.title)}</h3>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 shrink-0">
+                <div class="hidden sm:block">${statusBadge}</div>
+                <div class="w-8 h-8 rounded-full border border-roseborder flex items-center justify-center text-wine bg-cream-card">
+                  <i data-lucide="${isExpanded ? 'chevron-up' : 'chevrons-up-down'}" class="w-4 h-4"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nội dung chi tiết khi mở rộng -->
+            ${isExpanded ? `
+              <div class="px-5 sm:px-7 pb-6 pt-2 border-t border-roseborder-light space-y-5 bg-cream-card">
+                <div class="sm:hidden pt-1">${statusBadge}</div>
+
+                <!-- 1. Tóm tắt lý thuyết cốt lõi -->
+                <div class="editorial-subcard p-4 sm:p-5">
+                  <div class="flex items-center gap-2 text-wine font-bold text-xs uppercase tracking-wider mb-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Tóm tắt lý thuyết cốt lõi</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(topic.summary)}</p>
+                </div>
+
+                <!-- 2. Ví dụ thực tế gắn với sinh viên -->
+                <div class="rounded-2xl border border-roseborder bg-[#F8EFEA] p-4 sm:p-5">
+                  <div class="flex items-center gap-2 text-wine font-bold text-xs uppercase tracking-wider mb-2">
+                    <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    <span>Ví dụ thực tế & Ứng dụng</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(topic.example)}</p>
+                </div>
+
+                <!-- 3. Gợi ý mở dần từng nấc (Gợi ý 1 -> Gợi ý 2 -> Kết luận) -->
+                <div class="editorial-subcard p-4 sm:p-5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-wine font-bold text-xs uppercase tracking-wider">
+                      <i data-lucide="layers" class="w-4 h-4"></i>
+                      <span>Gợi ý tư duy mở dần từng nấc (${revealedCount}/${topic.hints.length})</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      ${revealedCount > 0 ? `
+                        <button onclick="resetHints('${topic.id}')" class="text-[11px] text-wine-muted underline hover:text-wine">Thu gọn gợi ý</button>
+                      ` : ''}
+                      ${revealedCount < topic.hints.length ? `
+                        <button onclick="revealNextHint('${topic.id}', ${topic.hints.length})" class="btn-wine px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+                          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                          <span>Mở ${revealedCount === topic.hints.length - 1 ? 'Lời giải / Kết luận' : 'Gợi ý ' + (revealedCount + 1)}</span>
+                        </button>
+                      ` : `<span class="text-[11px] font-semibold text-emerald-800">✓ Đã mở toàn bộ nấc gợi ý</span>`}
+                    </div>
+                  </div>
+
+                  ${revealedCount === 0 ? `
+                    <p class="text-xs text-wine-muted italic">Hãy thử tự hệ thống lại kiến thức trước, sau đó bấm nút mở từng nấc gợi ý để kiểm chứng tư duy.</p>
+                  ` : `
+                    <div class="space-y-2 pt-1">
+                      ${topic.hints.slice(0, revealedCount).map((h, i) => `
+                        <div class="p-3 rounded-xl border ${i === topic.hints.length - 1 ? 'border-wine/40 bg-wine-soft/60 font-medium' : 'border-roseborder-light bg-cream-card'} text-xs sm:text-sm text-ink">
+                          ${escapeHtml(h)}
+                        </div>
+                      `).join('')}
+                    </div>
+                  `}
+                </div>
+
+                <!-- 4. Kiểm tra nhanh tại chỗ (Mini Quiz) -->
+                ${topic.miniQuiz ? `
+                  <div class="rounded-2xl border border-roseborder bg-cream-bg p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-wine font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Kiểm tra nhanh tại chỗ (Mini Check)</span>
+                      </span>
+                      <span class="pill-badge px-2.5 py-0.5 text-[10px]">1 CÂU HỎI NHANH</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm font-semibold text-ink">${escapeHtml(topic.miniQuiz.question)}</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${topic.miniQuiz.options.map((opt, idx) => {
+                        let btnStyle = 'border-roseborder bg-cream-card text-ink hover:border-wine';
+                        if (hasAnsweredMini) {
+                          if (idx === topic.miniQuiz.correctIndex) {
+                            btnStyle = 'border-emerald-700 bg-emerald-50 text-emerald-950 font-semibold';
+                          } else if (idx === miniAns) {
+                            btnStyle = 'border-wine bg-wine-soft text-wine font-semibold';
+                          } else {
+                            btnStyle = 'border-roseborder-light bg-cream-card/60 text-ink-light opacity-75';
+                          }
+                        }
+                        return `
+                          <button onclick="answerMiniQuiz('${topic.id}', ${idx})" class="text-left p-3 rounded-xl border text-xs transition flex items-start gap-2 ${btnStyle}">
+                            <span class="font-bold shrink-0">${String.fromCharCode(65 + idx)}.</span>
+                            <span>${escapeHtml(opt)}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${hasAnsweredMini ? `
+                      <div class="p-3 rounded-xl text-xs leading-relaxed ${miniAns === topic.miniQuiz.correctIndex ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-wine-soft border border-roseborder text-wine'}">
+                        <strong>${miniAns === topic.miniQuiz.correctIndex ? '✓ Chuẩn xác!' : '✕ Chưa chính xác:'}</strong>
+                        ${escapeHtml(topic.miniQuiz.explanation)}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+
+                <!-- 5. Thanh Tự đánh giá mức độ hiểu & Mở ghi chú -->
+                <div class="pt-3 border-t border-roseborder-light flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-wine mr-1">Mức độ hiểu của bạn:</span>
+                    <button onclick="setTopicMastery('${topic.id}', 'unclear')" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${mastery === 'unclear' ? 'bg-wine text-white border-wine' : 'bg-cream-bg border-roseborder text-ink hover:border-wine'}">
+                      Chưa rõ
+                    </button>
+                    <button onclick="setTopicMastery('${topic.id}', 'partial')" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${mastery === 'partial' ? 'bg-amber-700 text-white border-amber-700' : 'bg-cream-bg border-roseborder text-ink hover:border-amber-700'}">
+                      Tạm hiểu
+                    </button>
+                    <button onclick="setTopicMastery('${topic.id}', 'mastered')" class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${mastery === 'mastered' ? 'bg-emerald-800 text-white border-emerald-800' : 'bg-cream-bg border-roseborder text-ink hover:border-emerald-800'}">
+                      Đã nắm vững
+                    </button>
+                  </div>
+
+                  <button onclick="openNoteForTopic('${topic.id}')" class="btn-outline-wine px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+                    <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+                    <span>Ghi chú chuyên đề này</span>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. CHẾ ĐỘ 2: TRẮC NGHIỆM TƯƠNG TÁC (TRACK GRID 50 CÂU)
+    // =========================================================================
+    function getFilteredQuizzes() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+
+      return course.quizzes.filter(q => {
+        const matchTopic = quizTopicFilter === 'all' || q.topic === quizTopicFilter;
+        if (!matchTopic) return false;
+
+        const userAns = prog.quizAnswers[q.id];
+        if (quizStatusFilter === 'unanswered') return userAns === undefined;
+        if (quizStatusFilter === 'wrong') return userAns !== undefined && userAns !== q.correctIndex;
+        return true;
+      });
+    }
+
+    function applyQuizFilters() {
+      quizTopicFilter = document.getElementById('quiz-topic-filter').value;
+      activeQuizIndex = 0;
+      showQuizHint = false;
+      renderQuizView();
+    }
+
+    function setQuizStatusFilter(status) {
+      quizStatusFilter = status;
+      activeQuizIndex = 0;
+      showQuizHint = false;
+
+      ['all', 'unanswered', 'wrong'].forEach(st => {
+        const btn = document.getElementById(`qfilter-${st}`);
+        if (!btn) return;
+        if (st === status) {
+          btn.className = 'px-3.5 py-1 rounded-full text-xs font-semibold bg-wine text-white';
+        } else {
+          btn.className = 'px-3.5 py-1 rounded-full text-xs font-medium border border-roseborder bg-cream-bg text-ink';
+        }
+      });
+
+      renderQuizView();
+    }
+
+    function jumpToQuiz(idx) {
+      activeQuizIndex = idx;
+      showQuizHint = false;
+      renderQuizView();
+    }
+
+    function selectQuizOption(quizId, optionIdx) {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+      prog.quizAnswers[quizId] = optionIdx;
+      saveState();
+      updateHeaderUI();
+      renderQuizView();
+    }
+
+    function resetQuizProgress() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+      prog.quizAnswers = {};
+      activeQuizIndex = 0;
+      showQuizHint = false;
+      saveState();
+      updateHeaderUI();
+      renderQuizView();
+      showToast('Đã đặt lại toàn bộ đáp án trắc nghiệm của học phần này.', 'info');
+    }
+
+    function renderQuizView() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+
+      // Populate dropdown chuyên đề
+      const topicSelect = document.getElementById('quiz-topic-filter');
+      const uniqueTopics = [...new Set(course.quizzes.map(q => q.topic))];
+      topicSelect.innerHTML = `<option value="all">Tất cả chuyên đề (${course.quizzes.length} câu)</option>` +
+        uniqueTopics.map(tp => `<option value="${escapeHtml(tp)}" ${quizTopicFilter === tp ? 'selected' : ''}>${escapeHtml(tp)}</option>`).join('');
+
+      // Tính điểm tổng & số câu sai
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      course.quizzes.forEach(q => {
+        const ans = prog.quizAnswers[q.id];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.correctIndex) correctCount++;
+          else wrongCount++;
+        }
+      });
+
+      document.getElementById('quiz-total-badge').textContent = `${String(course.quizzes.length).padStart(2, '0')} TRACKS`;
+      document.getElementById('wrong-count-badge').textContent = wrongCount;
+      document.getElementById('quiz-score-summary').textContent = `Đúng: ${correctCount} / ${answeredCount} (Tổng ${course.quizzes.length})`;
+
+      const filtered = getFilteredQuizzes();
+      const gridEl = document.getElementById('quiz-track-grid');
+      const activeCardEl = document.getElementById('quiz-active-card');
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<p class="col-span-full text-center text-xs text-wine-muted py-4">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>`;
+        activeCardEl.innerHTML = `
+          <div class="text-center py-6">
+            <p class="text-sm text-ink-light mb-3">Danh sách lọc hiện đang trống (VD: Bạn chưa có câu làm sai nào!).</p>
+            <button onclick="setQuizStatusFilter('all')" class="btn-wine px-5 py-2 text-xs font-semibold">Quay lại toàn bộ câu hỏi</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeQuizIndex >= filtered.length) activeQuizIndex = 0;
+
+      // Render Track Grid giống lưới số chương 001, 002... trong ảnh m3.png
+      gridEl.innerHTML = filtered.map((q, idx) => {
+        const userAns = prog.quizAnswers[q.id];
+        const isCurrent = idx === activeQuizIndex;
+        let cellStyle = 'bg-cream-card border-roseborder text-ink hover:border-wine';
+
+        if (userAns !== undefined) {
+          if (userAns === q.correctIndex) {
+            cellStyle = 'bg-emerald-700 border-emerald-800 text-white font-semibold';
+          } else {
+            cellStyle = 'bg-wine border-wine text-white font-semibold';
+          }
+        }
+        if (isCurrent) {
+          cellStyle += ' ring-2 ring-offset-1 ring-wine scale-105';
+        }
+
+        return `
+          <button onclick="jumpToQuiz(${idx})" class="py-1.5 px-1 rounded-lg border text-[11px] tabular-nums transition text-center ${cellStyle}">
+            ${q.code}
+          </button>
+        `;
+      }).join('');
+
+      // Render Câu hỏi đang chọn
+      const currentQ = filtered[activeQuizIndex];
+      const userAns = prog.quizAnswers[currentQ.id];
+      const isAnswered = userAns !== undefined;
+
+      activeCardEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-roseborder-light pb-4 mb-5">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-wine text-white text-xs font-bold tracking-wider">TRACK ${currentQ.code}</span>
+            <span class="pill-badge px-3 py-1">${escapeHtml(currentQ.topic)}</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="showQuizHint = !showQuizHint; renderQuizView();" class="btn-outline-wine px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+              <span>${showQuizHint ? 'Ẩn gợi ý' : 'Gợi ý khi bí'}</span>
+            </button>
+          </div>
+        </div>
+
+        ${showQuizHint ? `
+          <div class="mb-5 p-3.5 rounded-2xl bg-[#F8EFEA] border border-roseborder text-xs text-ink flex items-start gap-2.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-wine shrink-0 mt-0.5"></i>
+            <div>
+              <strong class="text-wine uppercase tracking-wider text-[11px] block mb-0.5">Gợi ý định hướng:</strong>
+              <span>${escapeHtml(currentQ.hint || 'Hãy đối chiếu lại định nghĩa cốt lõi của chuyên đề này.')}</span>
+            </div>
+          </div>
+        ` : ''}
+
+        <h3 class="text-base sm:text-lg font-bold text-ink leading-relaxed mb-5">
+          ${escapeHtml(currentQ.question)}
+        </h3>
+
+        <div class="space-y-3 mb-6">
+          ${currentQ.options.map((opt, oIdx) => {
+            let optClass = 'border-roseborder bg-cream-bg hover:bg-cream-hover hover:border-wine text-ink';
+            let badgeClass = 'border-roseborder text-wine bg-cream-card';
+
+            if (isAnswered) {
+              if (oIdx === currentQ.correctIndex) {
+                optClass = 'border-emerald-700 bg-emerald-50/90 text-emerald-950 font-semibold';
+                badgeClass = 'border-emerald-700 bg-emerald-700 text-white';
+              } else if (oIdx === userAns) {
+                optClass = 'border-wine bg-wine-soft text-wine font-semibold';
+                badgeClass = 'border-wine bg-wine text-white';
+              } else {
+                optClass = 'border-roseborder-light bg-cream-bg/50 text-ink-light opacity-70';
+              }
+            }
+
+            return `
+              <button onclick="selectQuizOption('${currentQ.id}', ${oIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center gap-3.5 ${optClass}">
+                <span class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">
+                  ${String.fromCharCode(65 + oIdx)}
+                </span>
+                <span class="text-xs sm:text-sm leading-relaxed">${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${isAnswered ? `
+          <div class="p-4 sm:p-5 rounded-2xl mb-6 border ${userAns === currentQ.correctIndex ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-wine-soft border-roseborder text-wine'}">
+            <div class="flex items-center gap-2 font-bold text-xs uppercase tracking-wider mb-1.5">
+              <i data-lucide="${userAns === currentQ.correctIndex ? 'check-circle-2' : 'alert-circle'}" class="w-4 h-4"></i>
+              <span>${userAns === currentQ.correctIndex ? 'Chính xác! Bạn đã chọn đúng đáp án.' : 'Chưa chính xác — Xem giải thích chi tiết bên dưới:'}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-ink">${escapeHtml(currentQ.explanation)}</p>
+          </div>
+        ` : ''}
+
+        <!-- Điều hướng Câu trước / Câu tiếp theo -->
+        <div class="flex items-center justify-between pt-4 border-t border-roseborder-light">
+          <button onclick="jumpToQuiz(${Math.max(0, activeQuizIndex - 1)})" ${activeQuizIndex === 0 ? 'disabled' : ''} class="btn-outline-wine px-4 py-2 text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Câu trước</span>
+          </button>
+
+          <span class="text-xs font-semibold text-wine-muted">
+            Câu ${activeQuizIndex + 1} / ${filtered.length}
+          </span>
+
+          <button onclick="jumpToQuiz(${Math.min(filtered.length - 1, activeQuizIndex + 1)})" ${activeQuizIndex === filtered.length - 1 ? 'disabled' : ''} class="btn-wine px-5 py-2 text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+            <span>Câu tiếp theo</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. CHẾ ĐỘ 3 (PHỤ): KIỂM TRA TỰ LUẬN & THUẬT TOÁN CHẤM ĐIỂM TỪ KHÓA
+    // =========================================================================
+    function normalizeTextForGrading(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFC')
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'“”‘’]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function gradeEssayAnswer(essayId) {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+      const essay = course.essays.find(e => e.id === essayId);
+      const textarea = document.getElementById(`essay-input-${essayId}`);
+      if (!essay || !textarea) return;
+
+      const rawText = textarea.value.trim();
+      if (rawText.length < 15) {
+        showToast('Bài làm quá ngắn! Hãy diễn đạt đầy đủ ý và thuật ngữ trước khi chấm điểm.', 'warning');
+        return;
+      }
+
+      const normInput = normalizeTextForGrading(rawText);
+
+      // 1. Đánh giá Từ khóa thuật ngữ cốt lõi (60% trọng số)
+      const matchedKeywords = [];
+      const missingKeywords = [];
+      essay.coreKeywords.forEach(kw => {
+        const normKw = normalizeTextForGrading(kw);
+        if (normInput.includes(normKw)) {
+          matchedKeywords.push(kw);
+        } else {
+          missingKeywords.push(kw);
+        }
+      });
+
+      const keywordRatio = essay.coreKeywords.length > 0
+        ? matchedKeywords.length / essay.coreKeywords.length
+        : 1;
+
+      // 2. Đánh giá Diễn đạt lại đúng ý thông qua các nhóm khái niệm tương đương (40% trọng số)
+      const synGroups = essay.synonymGroups || [];
+      let synonymHits = 0;
+      synGroups.forEach(group => {
+        const hit = group.some(phrase => normInput.includes(normalizeTextForGrading(phrase)));
+        if (hit) synonymHits++;
+      });
+
+      const paraphraseRatio = synGroups.length > 0
+        ? synonymHits / synGroups.length
+        : keywordRatio;
+
+      // 3. Hệ số độ dài tối thiểu tránh nhồi từ khóa rời rạc
+      const wordCount = normInput.split(' ').length;
+      const lengthFactor = wordCount < 12 ? 0.75 : 1.0;
+
+      const rawScore = (keywordRatio * 60 + paraphraseRatio * 40) * lengthFactor;
+      const finalScore = Math.min(10, Math.round(rawScore) / 10); // Thang điểm 10
+
+      prog.essayResults[essayId] = {
+        text: rawText,
+        score: finalScore,
+        keywordPct: Math.round(keywordRatio * 100),
+        paraphrasePct: Math.round(paraphraseRatio * 100),
+        matchedKeywords,
+        missingKeywords
+      };
+
+      saveState();
+      renderEssayView();
+      showToast(`Đã chấm xong! Điểm tự luận của bạn: ${finalScore}/10`, 'success');
+    }
+
+    function renderEssayView() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+
+      const disabledBanner = document.getElementById('essay-disabled-banner');
+      const mainContainer = document.getElementById('essay-main-container');
+
+      if (!course.enableEssay) {
+        disabledBanner.classList.remove('hidden');
+        mainContainer.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      disabledBanner.classList.add('hidden');
+      mainContainer.classList.remove('hidden');
+
+      const essays = course.essays || [];
+      document.getElementById('essay-count-badge').textContent = `${String(essays.length).padStart(2, '0')} CÂU TỰ LUẬN`;
+
+      const listEl = document.getElementById('essay-questions-list');
+      listEl.innerHTML = essays.map((es, idx) => {
+        const res = prog.essayResults[es.id];
+
+        return `
+          <div class="editorial-card p-6 sm:p-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-roseborder-light pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-wine text-white text-xs font-bold flex items-center justify-center">0${idx + 1}</span>
+                <span class="pill-badge px-3 py-0.5">${escapeHtml(es.topic)}</span>
+              </div>
+              ${res ? `
+                <span class="px-3.5 py-1 rounded-full text-xs font-bold ${res.score >= 7 ? 'bg-emerald-800 text-white' : 'bg-wine text-white'}">
+                  ĐIỂM ĐÁNH GIÁ: ${res.score} / 10
+                </span>
+              ` : `<span class="text-[11px] text-wine-muted">Chưa chấm điểm</span>`}
+            </div>
+
+            <h3 class="text-sm sm:text-base font-bold text-ink leading-relaxed">
+              ${escapeHtml(es.question)}
+            </h3>
+
+            <div>
+              <textarea id="essay-input-${es.id}" rows="5" placeholder="Nhập câu trả lời tự luận của bạn tại đây (nên sử dụng các thuật ngữ chuyên ngành chính xác và diễn đạt trọn vẹn ý)..." class="w-full p-4 rounded-2xl bg-cream-bg border border-roseborder text-xs sm:text-sm leading-relaxed text-ink focus:outline-none focus:border-wine">${res ? escapeHtml(res.text) : ''}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-[11px] text-wine-muted">
+                Hệ thống đối chiếu ${es.coreKeywords.length} thuật ngữ cốt lõi & ${es.synonymGroups ? es.synonymGroups.length : 0} nhóm ý diễn đạt.
+              </span>
+              <button onclick="gradeEssayAnswer('${es.id}')" class="btn-wine px-5 py-2 text-xs font-semibold uppercase tracking-wider inline-flex items-center gap-2">
+                <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                <span>Chấm điểm thuật ngữ</span>
+              </button>
+            </div>
+
+            ${res ? `
+              <div class="pt-4 border-t border-roseborder-light space-y-4">
+                <!-- Thanh phân tích tỷ lệ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="editorial-subcard p-3.5">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="text-wine">Viết đúng từ khóa & thuật ngữ:</span>
+                      <span>${res.keywordPct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-roseborder-light rounded-full overflow-hidden">
+                      <div class="h-full bg-wine" style="width: ${res.keywordPct}%"></div>
+                    </div>
+                  </div>
+                  <div class="editorial-subcard p-3.5">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="text-emerald-900">Diễn đạt lại đúng ý cốt lõi:</span>
+                      <span>${res.paraphrasePct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-roseborder-light rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-700" style="width: ${res.paraphrasePct}%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Chi tiết từ khóa đạt & thiếu -->
+                <div class="space-y-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-emerald-900 mr-1">✓ Thuật ngữ đã đạt:</span>
+                    ${res.matchedKeywords.length > 0
+                      ? res.matchedKeywords.map(k => `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300 font-medium">${escapeHtml(k)}</span>`).join('')
+                      : '<span class="text-wine-muted italic">Chưa khớp từ khóa nào</span>'}
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-wine mr-1">✕ Thuật ngữ còn thiếu:</span>
+                    ${res.missingKeywords.length > 0
+                      ? res.missingKeywords.map(k => `<span class="px-2.5 py-0.5 rounded-full bg-wine-soft text-wine border border-roseborder font-medium">${escapeHtml(k)}</span>`).join('')
+                      : '<span class="text-emerald-800 font-semibold">Xuất sắc! Bạn đã bao phủ 100% từ khóa.</span>'}
+                  </div>
+                </div>
+
+                <!-- Đáp án mẫu tham khảo -->
+                <div class="p-4 rounded-2xl bg-[#F8EFEA] border border-roseborder text-xs sm:text-sm leading-relaxed">
+                  <p class="font-bold text-wine uppercase text-[11px] tracking-wider mb-1">Gợi ý bài làm chuẩn tham khảo:</p>
+                  <p class="text-ink">${escapeHtml(es.sampleAnswer)}</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. QUẢN LÝ TẢI LÊN & TỰ ĐỘNG PHÂN TÍCH TÀI LIỆU HỌC TẬP
+    // =========================================================================
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const titleInput = document.getElementById('upload-title');
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.[^/.]+$/, '').toUpperCase();
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('upload-content').value = e.target.result || '';
+        showToast(`Đã đọc xong nội dung file "${file.name}"`, 'success');
+      };
+      reader.onerror = function() {
+        showToast('Không thể đọc file này. Hãy thử dán văn bản trực tiếp.', 'warning');
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function fillSampleUploadText() {
+      document.getElementById('upload-title').value = 'NGỮ ÂM & ÂM VỊ HỌC TIẾNG ANH (PHONETICS & PHONOLOGY)';
+      document.getElementById('upload-code').value = 'ENG-204';
+      document.getElementById('upload-content').value = `1. Nguyên âm và Phụ âm tiếng Anh (Vowels & Consonants)
+Phụ âm được tạo ra khi luồng hơi từ phổi bị cản trở hoàn toàn hoặc một phần bởi các cơ quan phát âm như môi, răng, lợi, ngạc cứng. Phụ âm được phân loại dựa trên 3 tiêu chí: Voicing (Hữu thanh/Vô thanh), Place of Articulation (Vị trí cấu âm như Bilabial, Alveolar, Velar) và Manner of Articulation (Phương thức cấu âm như Plosive, Fricative, Nasal).
+Ví dụ: Âm /p/ là phụ âm môi-môi vô thanh bật hơi (voiceless bilabial plosive), còn âm /b/ là hữu thanh (voiced).
+
+2. Âm vị và Biến thể âm vị (Phonemes & Allophones)
+Phoneme là đơn vị âm thanh nhỏ nhất có chức năng khu biệt nghĩa của từ (tạo nên cặp tối thiểu Minimal Pairs như "bat" /bæt/ và "pat" /pæt/). Allophone là các biến thể phát âm thực tế của cùng một âm vị trong những ngữ cảnh ngữ âm khác nhau mà không làm thay đổi nghĩa của từ.
+Ví dụ: Âm vị /p/ trong "pin" được bật hơi [pʰ], nhưng trong "spin" lại không bật hơi [p].
+
+3. Trọng âm từ và Ngữ điệu (Word Stress & Intonation)
+Tiếng Anh là ngôn ngữ có nhịp điệu trọng âm (Stress-timed language). Trọng âm từ giúp phân biệt từ loại giữa danh từ và động từ hai âm tiết (VD: 'record là danh từ, re'cord là động từ). Ngữ điệu (Intonation) gồm Falling tone (câu trần thuật, câu hỏi Wh-) và Rising tone (câu hỏi Yes/No, thể hiện sự ngạc nhiên).`;
+      showToast('Đã chèn mẫu đề cương Ngữ âm học tiếng Anh!', 'info');
+    }
+
+    function processUploadedDocument() {
+      const title = document.getElementById('upload-title').value.trim();
+      const code = document.getElementById('upload-code').value.trim() || 'CUSTOM-' + Math.floor(100 + Math.random() * 899);
+      const rawContent = document.getElementById('upload-content').value.trim();
+      const enableEssay = document.getElementById('upload-enable-essay').checked;
+
+      if (!title || !rawContent) {
+        showToast('Vui lòng nhập tên tài liệu và nội dung bài giảng!', 'warning');
+        return;
+      }
+
+      // Kiểm tra nếu người dùng dán JSON chuẩn
+      if (rawContent.startsWith('{')) {
+        try {
+          const parsedJson = JSON.parse(rawContent);
+          if (parsedJson.topics && Array.isArray(parsedJson.topics)) {
+            parsedJson.id = 'course-custom-' + Date.now();
+            parsedJson.title = title.toUpperCase();
+            parsedJson.code = code.toUpperCase();
+            parsedJson.enableEssay = enableEssay;
+            appState.courses.unshift(parsedJson);
+            selectCourse(parsedJson.id);
+            switchMode('review');
+            showToast('Đã nhập thành công bộ học liệu JSON!', 'success');
+            return;
+          }
+        } catch (e) {
+          // Tiếp tục xử lý như văn bản thường
+        }
+      }
+
+      // Bộ phân tích văn bản thông minh chia thành các chuyên đề, câu hỏi và từ khóa tự luận
+      const blocks = rawContent
+        .split(/\n(?=\d+[\.\)]\s|[IVX]+[\.\)]\s|Chuyên đề|Chương|Bài|Unit|Chapter)/i)
+        .map(b => b.trim())
+        .filter(b => b.length > 20);
+
+      const sections = blocks.length > 0 ? blocks : [rawContent];
+      const topics = [];
+      const quizzes = [];
+      const essays = [];
+
+      sections.forEach((sec, idx) => {
+        const lines = sec.split('\n').map(l => l.trim()).filter(Boolean);
+        const heading = lines[0].replace(/^(\d+[\.\)]|[IVX]+[\.\)])\s*/i, '').slice(0, 90);
+        const bodyLines = lines.slice(1);
+        const exampleLine = bodyLines.find(l => /^ví dụ|example|vd:/i.test(l)) ||
+          'Vận dụng khái niệm này để phân tích các tình huống thực tiễn và bài tập chuyên ngành trên lớp.';
+        const summaryText = bodyLines.filter(l => l !== exampleLine).join(' ') || lines[0];
+
+        // Trích xuất các thuật ngữ quan trọng (từ viết hoa hoặc từ dài chuyên ngành)
+        const termMatches = summaryText.match(/\b[A-Z][a-zA-Z\-]{3,}\b/g) || [];
+        const uniqueTerms = [...new Set(termMatches)].slice(0, 6);
+        const fallbackTerms = summaryText.split(/\s+/).filter(w => w.length > 5).slice(0, 5);
+        const keywords = uniqueTerms.length >= 2 ? uniqueTerms : fallbackTerms;
+
+        const topicId = `ct-${Date.now()}-${idx}`;
+        const numStr = String(idx + 1).padStart(2, '0');
+
+        topics.push({
+          id: topicId,
+          number: numStr,
+          kicker: `MODULE ${numStr} • EXTRACTED CONCEPT`,
+          title: heading || `Chuyên đề ${numStr}`,
+          summary: summaryText,
+          example: exampleLine,
+          hints: [
+            `Gợi ý 1: Tập trung vào các thuật ngữ trung tâm của mục này: ${keywords.slice(0, 3).join(', ')}.`,
+            `Gợi ý 2: Đối chiếu định nghĩa lý thuyết với ví dụ minh họa để hiểu bản chất vận dụng.`,
+            `Kết luận cốt lõi: ${summaryText.slice(0, 180)}...`
+          ],
+          miniQuiz: {
+            question: `Khái niệm hoặc thuật ngữ nào sau đây gắn trực tiếp với "${heading}"?`,
+            options: [
+              keywords[0] || heading,
+              'Phương pháp học thuộc lòng máy móc không ngữ cảnh',
+              'Yếu tố ngoại biên không thuộc đề cương',
+              'Quy tắc phiên âm cổ điển thế kỷ 18'
+            ],
+            correctIndex: 0,
+            explanation: `"${keywords[0] || heading}" là khái niệm trọng tâm được trình bày trong chuyên đề ${numStr}.`
+          }
+        });
+
+        // Tạo câu hỏi trắc nghiệm từ chuyên đề
+        quizzes.push({
+          id: `cq-${Date.now()}-${idx}-1`,
+          code: String(quizzes.length + 1).padStart(3, '0'),
+          topic: `Chuyên đề ${numStr}`,
+          question: `Theo nội dung "${heading}", nhận định nào sau đây phản ánh đúng bản chất kiến thức?`,
+          options: [
+            summaryText.slice(0, 115) + (summaryText.length > 115 ? '...' : ''),
+            'Hoàn toàn phủ nhận vai trò của ngữ cảnh và thực hành chuyên ngành',
+            'Chỉ áp dụng trong văn nói thân mật, cấm dùng trong học thuật',
+            'Không liên quan đến hệ thống khái niệm của học phần'
+          ],
+          correctIndex: 0,
+          hint: `Xem lại phần tóm tắt lý thuyết của Track ${numStr}.`,
+          explanation: `Đây là nội dung cốt lõi được trích xuất trực tiếp từ mục "${heading}".`
+        });
+
+        if (keywords.length >= 2) {
+          quizzes.push({
+            id: `cq-${Date.now()}-${idx}-2`,
+            code: String(quizzes.length + 1).padStart(3, '0'),
+            topic: `Chuyên đề ${numStr}`,
+            question: `Cặp thuật ngữ nào thuộc phạm vi kiến thức của "${heading}"?`,
+            options: [
+              `${keywords[0]} & ${keywords[1]}`,
+              'Photosynthesis & Mitosis',
+              'Thermodynamics & Entropy',
+              'Macroeconomics & Fiscal Policy'
+            ],
+            correctIndex: 0,
+            hint: `Nhớ lại các thuật ngữ tiếng Anh/chuyên ngành xuất hiện trong Track ${numStr}.`,
+            explanation: `${keywords[0]} và ${keywords[1]} là hai thuật ngữ trực thuộc chuyên đề "${heading}".`
+          });
+        }
+
+        // Tạo câu tự luận cho chuyên đề
+        essays.push({
+          id: `ce-${Date.now()}-${idx}`,
+          topic: `Chuyên đề ${numStr}`,
+          question: `Trình bày nội dung cốt lõi của "${heading}" và nêu ví dụ minh họa cụ thể.`,
+          coreKeywords: keywords.length > 0 ? keywords : [heading],
+          synonymGroups: [
+            ['ví dụ', 'minh họa', 'thực tế', 'áp dụng'],
+            ['khái niệm', 'định nghĩa', 'bản chất', 'vai trò']
+          ],
+          sampleAnswer: `${summaryText} ${exampleLine}`
+        });
+      });
+
+      const newCourse = {
+        id: 'course-custom-' + Date.now(),
+        code: code.toUpperCase(),
+        shortTitle: title.slice(0, 28).toUpperCase(),
+        title: title.toUpperCase(),
+        subtitle: `Tài liệu học tập tự tạo gồm ${topics.length} chuyên đề ôn tập từng bước, ${quizzes.length} câu trắc nghiệm và ${essays.length} câu tự luận từ khóa.`,
+        enableEssay,
+        topics,
+        quizzes,
+        essays
+      };
+
+      appState.courses.unshift(newCourse);
+      document.getElementById('upload-title').value = '';
+      document.getElementById('upload-code').value = '';
+      document.getElementById('upload-content').value = '';
+
+      selectCourse(newCourse.id);
+      switchMode('review');
+      showToast(`Đã khởi tạo thành công "${newCourse.shortTitle}" với ${topics.length} chuyên đề!`, 'success');
+    }
+
+    function deleteCustomCourse(courseId, event) {
+      event.stopPropagation();
+      if (appState.courses.length <= 1) {
+        showToast('Cần giữ lại ít nhất một tài liệu trong thư viện!', 'warning');
+        return;
+      }
+      appState.courses = appState.courses.filter(c => c.id !== courseId);
+      delete appState.progress[courseId];
+      if (appState.activeCourseId === courseId) {
+        appState.activeCourseId = appState.courses[0].id;
+      }
+      saveState();
+      renderAll();
+      showToast('Đã xóa tài liệu khỏi thư viện.', 'info');
+    }
+
+    function renderLibraryView() {
+      const listEl = document.getElementById('library-list');
+      document.getElementById('library-count-text').textContent = `${appState.courses.length} tài liệu`;
+
+      listEl.innerHTML = appState.courses.map(c => {
+        const isCurrent = c.id === appState.activeCourseId;
+        const isDefault = c.id === 'course-tesol-01' || c.id === 'course-pragmatics-02';
+        return `
+          <div onclick="selectCourse('${c.id}'); switchMode('review');" class="p-4 rounded-2xl border transition cursor-pointer ${isCurrent ? 'border-wine bg-wine-soft/50' : 'border-roseborder bg-cream-bg hover:border-wine'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-wine text-white text-[10px] font-bold">${escapeHtml(c.code)}</span>
+                  ${isCurrent ? '<span class="text-[10px] font-bold text-wine uppercase tracking-wider">● Đang học</span>' : ''}
+                  <span class="text-[10px] text-wine-muted">${c.enableEssay ? 'Có Tự luận' : 'Chỉ Trắc nghiệm'}</span>
+                </div>
+                <h4 class="font-bold text-xs sm:text-sm text-ink uppercase">${escapeHtml(c.title)}</h4>
+                <p class="text-[11px] text-ink-light mt-1 line-clamp-2">${escapeHtml(c.subtitle)}</p>
+              </div>
+              ${!isDefault ? `
+                <button onclick="deleteCustomCourse('${c.id}', event)" class="p-1.5 text-wine-muted hover:text-wine rounded-full" title="Xóa tài liệu">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
+            </div>
+            <div class="mt-3 pt-2 border-t border-roseborder-light flex items-center gap-3 text-[11px] text-wine font-medium">
+              <span>${c.topics.length} Chuyên đề</span>
+              <span>•</span>
+              <span>${c.quizzes.length} Câu trắc nghiệm</span>
+              <span>•</span>
+              <span>${(c.essays || []).length} Tự luận</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 9. SỔ TAY GHI CHÚ NHANH (QUICK NOTES)
+    // =========================================================================
+    function toggleNotesDrawer() {
+      const drawer = document.getElementById('notes-drawer');
+      const backdrop = document.getElementById('notes-drawer-backdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+        loadCurrentNote();
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function openNoteForTopic(topicId) {
+      const selector = document.getElementById('note-topic-selector');
+      if (selector) selector.value = topicId;
+      const drawer = document.getElementById('notes-drawer');
+      if (drawer.classList.contains('translate-x-full')) {
+        toggleNotesDrawer();
+      } else {
+        loadCurrentNote();
+      }
+    }
+
+    function loadCurrentNote() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+      const selector = document.getElementById('note-topic-selector');
+      const textarea = document.getElementById('note-textarea');
+      if (!selector || !textarea) return;
+
+      const topicId = selector.value || (course.topics[0] && course.topics[0].id);
+      textarea.value = prog.notes[topicId] || '';
+    }
+
+    function autoSaveNote() {
+      const course = getActiveCourse();
+      const prog = ensureCourseProgress(course.id);
+      const selector = document.getElementById('note-topic-selector');
+      const textarea = document.getElementById('note-textarea');
+      const statusEl = document.getElementById('note-save-status');
+      if (!selector || !textarea) return;
+
+      prog.notes[selector.value] = textarea.value;
+      saveState();
+      if (statusEl) {
+        statusEl.textContent = 'Đang lưu...';
+        setTimeout(() => { statusEl.textContent = 'Đã đồng bộ ✓'; }, 400);
+      }
+    }
+
+    // =========================================================================
+    // 10. ĐỒNG HỒ TẬP TRUNG POMODORO (MUSIC PLAYER BAR)
+    // =========================================================================
+    function updatePomodoroDisplay() {
+      const mins = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const secs = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomo-timer-display').textContent = `${mins}:${secs}`;
+      document.getElementById('pomo-mode-label').textContent = pomoIsFocus
+        ? `FOCUS SESSION • ${mins}:${secs}`
+        : `BREAK TIME • ${mins}:${secs}`;
+    }
+
+    function togglePomodoro() {
+      pomoRunning = !pomoRunning;
+      const playIcon = document.getElementById('pomo-play-icon');
+      const waveEl = document.getElementById('pomo-wave');
+      const vinylEl = document.getElementById('vinyl-disc');
+      const subtextEl = document.getElementById('pomo-subtext');
+
+      if (pomoRunning) {
+        playIcon.setAttribute('data-lucide', 'pause');
+        waveEl.classList.remove('wave-paused');
+        vinylEl.classList.remove('spin-paused');
+        subtextEl.textContent = pomoIsFocus ? 'Đang tập trung cao độ — Đĩa nhạc đang phát...' : 'Đang nghỉ giải lao thư giãn...';
+
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomodoroDisplay();
+          } else {
+            clearInterval(pomoInterval);
+            pomoRunning = false;
+            pomoIsFocus = !pomoIsFocus;
+            pomoSeconds = pomoIsFocus ? 25 * 60 : 5 * 60;
+            updatePomodoroDisplay();
+            playIcon.setAttribute('data-lucide', 'play');
+            waveEl.classList.add('wave-paused');
+            vinylEl.classList.add('spin-paused');
+            lucide.createIcons();
+            showToast(pomoIsFocus ? 'Hết giờ nghỉ! Sẵn sàng phiên học 25 phút mới.' : 'Hoàn thành 25 phút tập trung! Hãy nghỉ ngơi 5 phút.', 'success');
+          }
+        }, 1000);
+      } else {
+        clearInterval(pomoInterval);
+        playIcon.setAttribute('data-lucide', 'play');
+        waveEl.classList.add('wave-paused');
+        vinylEl.classList.add('spin-paused');
+        subtextEl.textContent = 'Đã tạm dừng đồng hồ học tập';
+      }
+
+      lucide.createIcons();
+    }
+
+    function resetPomodoro() {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoSeconds = pomoIsFocus ? 25 * 60 : 5 * 60;
+      document.getElementById('pomo-play-icon').setAttribute('data-lucide', 'play');
+      document.getElementById('pomo-wave').classList.add('wave-paused');
+      document.getElementById('vinyl-disc').classList.add('spin-paused');
+      document.getElementById('pomo-subtext').textContent = 'Đã đặt lại bộ đếm thời gian';
+      updatePomodoroDisplay();
+      lucide.createIcons();
+    }
+
+    function togglePomodoroMode() {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      pomoIsFocus = !pomoIsFocus;
+      pomoSeconds = pomoIsFocus ? 25 * 60 : 5 * 60;
+      document.getElementById('pomo-play-icon').setAttribute('data-lucide', 'play');
+      document.getElementById('pomo-wave').classList.add('wave-paused');
+      document.getElementById('vinyl-disc').classList.add('spin-paused');
+      document.getElementById('pomo-subtext').textContent = pomoIsFocus ? 'Chế độ Tập trung (25 phút)' : 'Chế độ Nghỉ ngắn (5 phút)';
+      updatePomodoroDisplay();
+      lucide.createIcons();
+    }
+
+    // Hỗ trợ kéo thả file vào vùng Upload
+    function setupDragAndDrop() {
+      const dropZone = document.getElementById('drop-zone');
+      if (!dropZone) return;
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropZone.addEventListener(evtName, e => {
+          e.preventDefault();
+          dropZone.classList.add('border-wine', 'bg-wine-soft/40');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropZone.addEventListener(evtName, e => {
+          e.preventDefault();
+          dropZone.classList.remove('border-wine', 'bg-wine-soft/40');
+        });
+      });
+
+      dropZone.addEventListener('drop', e => {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          handleFileUpload({ target: { files } });
+        }
+      });
+    }
+
+    // =========================================================================
+    // 11. KHỞI CHẠY ỨNG DỤNG
+    // =========================================================================
+    function renderAll() {
+      updateHeaderUI();
+      switchMode(appState.activeMode || 'review');
+      updatePomodoroDisplay();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setupDragAndDrop();
+      renderAll();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
